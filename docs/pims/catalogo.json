@@ -86,5 +86,125 @@
     "template": null,
     "kind": "registro",
     "version": "0.1"
+  },
+  {
+    "code": "SGSI-POL-001",
+    "title": "Política de seguridad de la información",
+    "file": "derechos/01_Politica_de_seguridad_de_la_informacion.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "SGSI-PRO-001",
+    "title": "Procedimiento de identificación de requisitos",
+    "file": "derechos/02_Procedimiento_identificacion_de_requisitos.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "SGSI-REG-001",
+    "title": "Lista de requisitos legales, normativos y contractuales",
+    "file": "derechos/03_Lista_de_requisitos_legales_normativos_contractuales.md",
+    "template": null,
+    "kind": "registro",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-POL-001",
+    "title": "Política de privacidad (canales y plazos)",
+    "file": "derechos/04_Politica_de_privacidad.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-REG-001",
+    "title": "Obligaciones legales con los titulares",
+    "file": "derechos/05_Obligaciones_legales_con_los_titulares.md",
+    "template": null,
+    "kind": "registro",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-FOR-001",
+    "title": "Avisos y cláusulas informativas de privacidad",
+    "file": "derechos/06_Avisos_y_clausulas_informativas_de_privacidad.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-PRO-002",
+    "title": "Revocación del consentimiento y oposición",
+    "file": "derechos/07_Procedimiento_revocacion_consentimiento_y_oposicion.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-PRO-003",
+    "title": "Derechos de acceso, rectificación y supresión (ARCO)",
+    "file": "derechos/08_Politicas_procedimientos_y_registros_ARCO.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-PRO-004",
+    "title": "Notificación de cambios a terceros",
+    "file": "derechos/09_Procedimiento_notificacion_de_cambios_a_terceros.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-FOR-002",
+    "title": "Entrega de copia y portabilidad de PII",
+    "file": "derechos/10_Formato_entrega_de_copia_y_portabilidad_de_PII.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-PRO-001",
+    "title": "Procedimiento y plazos de atención de solicitudes",
+    "file": "derechos/11_Procedimiento_y_plazos_de_atencion_de_solicitudes.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-POL-002",
+    "title": "Obligaciones sobre decisiones automatizadas",
+    "file": "derechos/12_Obligaciones_sobre_decisiones_automatizadas.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-TAB-001",
+    "title": "Correspondencia ISO/IEC 27701:2019 y 2025",
+    "file": "derechos/13_Tablas_de_correspondencia_27701_2019_vs_2025.md",
+    "template": null,
+    "kind": "registro",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-CAS-001",
+    "title": "Casos de solicitudes de derechos: reales y simulados",
+    "file": "derechos/14_Casos_de_solicitudes_de_derechos_reales_y_simulados.md",
+    "template": null,
+    "kind": "registro",
+    "version": "1.0"
+  },
+  {
+    "code": "PIM-DIR-001",
+    "title": "Directorio institucional y derivación UNSA",
+    "file": "derechos/15_Directorio_institucional_y_derivacion_UNSA.md",
+    "template": null,
+    "kind": "procedimiento",
+    "version": "1.0"
   }
 ]

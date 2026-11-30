@@ -16,7 +16,7 @@ def test_import_repeatedly_preserves_provision_ids(app):
     with app.app_context():
         counts = import_pims()
         ids = [r.id for r in LegalProvision.query.order_by(LegalProvision.id)]
-        assert counts[0] == 11
+        assert counts[0] == 26
         assert counts[1] == len(ids)
         assert import_pims() == counts
         assert [r.id for r in LegalProvision.query.order_by(LegalProvision.id)] == ids
@@ -59,7 +59,7 @@ def ask(client, query, scope='pims'):
 @pytest.mark.parametrize('code,reference', [('D30', '7.2, 7.3 y A.3.17'), ('D11', '7.5.1–7.5.3'), ('D34', '10.2')])
 def test_course_reference_and_origin(app, client, code, reference):
     with app.app_context():
-        assert import_pims() == (11, 45)
+        assert import_pims() == (26, 169)
     data = ask(client, f'¿Qué cláusulas o controles cita el documento {code}?')
     assert reference in data['answer'] and 'guía del curso' in data['answer']
     item = data['evidence'][0]
@@ -115,8 +115,16 @@ def test_matrix_comparison_reads_current_rows(app, client):
     assert data['coverage'] == 'partial'
 
 
-@pytest.mark.parametrize('question', ['¿Cuál es el plazo legal exacto en días hábiles para rectificar matrícula?',
-                                      '¿Cuántos días hábiles tengo para la rectificación en D20?'])
+def test_legal_duration_comes_from_rights_procedure(app, client):
+    with app.app_context():
+        import_pims()
+    data = ask(client, '¿Cuál es el plazo legal exacto en días hábiles para rectificar matrícula?')
+    assert data['coverage'] == 'evidence_found'
+    assert any(item['source'].startswith('PIMS-SIM-PIM-PRO-003') and item['record_code'] == '4'
+               for item in data['evidence'])
+
+
+@pytest.mark.parametrize('question', ['¿Cuántos días hábiles tengo para la rectificación en D20?'])
 def test_missing_legal_duration(app, client, question):
     with app.app_context():
         import_pims()

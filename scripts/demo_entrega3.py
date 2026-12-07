@@ -18,7 +18,7 @@ import zipfile
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = 'a9420a4'
+BASELINE = '12c47fa'
 
 
 def port():
@@ -95,13 +95,23 @@ def demonstrate(pg_bin, node, output):
             flask('import-pims', ROOT)
             new = identities()
             flask('import-pims', ROOT)
-            assert len(old) == 38 and len(new) == 45 and old <= new and identities() == new
+            assert len(old) == 169 and len(new) == 192 and old <= new and identities() == new
             sources = conn.execute('SELECT count(*) FROM legal_sources').fetchone()[0]
-            assert sources == 11
+            assert sources == 37
             assert conn.execute('SELECT request_type FROM dsar_requests WHERE ticket_id=%s', (legacy,)).fetchone() == ('ACCESO',)
             summary = dict(postgresql=conn.info.server_version, baseline=BASELINE, anteriores=len(old),
                            actuales=len(new), documentos=sources, ids_previos_conservados=len(old),
                            segunda_importacion_estable=True, ticket_historico=legacy)
+        # Comprobar el mismo setup --demo sobre otra base nueva del clúster temporal.
+        with psycopg.connect(url, autocommit=True) as conn:
+            conn.execute('CREATE DATABASE entrega_limpia')
+        clean_url = url.rsplit('/',1)[0]+'/entrega_limpia'
+        clean_env = dict(env, DATABASE_URL=clean_url.replace('postgresql:', 'postgresql+psycopg:'))
+        subprocess.run([sys.executable,'iniciar.py','--demo','--solo-preparar','--sin-instalar','--usar-entorno-actual'],cwd=ROOT,env=clean_env,check=True)
+        with psycopg.connect(clean_url) as conn:
+            assert conn.execute('SELECT count(*) FROM pims_headers').fetchone()[0] == sources
+            assert conn.execute('SELECT count(*) FROM pims_origins').fetchone()[0] == len(new)
+        summary.update(version='auditoria-v1', arranque_limpio=True)
         online = serve(stack, env)
         offline = serve(stack, dict(env, OLLAMA_BASE_URL=f'http://127.0.0.1:{port()}'))
         subprocess.run([node, 'scripts/demo_entrega3.cjs', online, offline, str(output)],

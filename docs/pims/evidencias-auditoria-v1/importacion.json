@@ -1,0 +1,12 @@
+{
+  "postgresql": 190000,
+  "baseline": "12c47fa",
+  "anteriores": 169,
+  "actuales": 192,
+  "documentos": 37,
+  "ids_previos_conservados": 169,
+  "segunda_importacion_estable": true,
+  "ticket_historico": "DSAR-2AD5EA8D",
+  "version": "auditoria-v1",
+  "arranque_limpio": true
+}

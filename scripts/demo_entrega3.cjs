@@ -6,7 +6,9 @@ const path = require('node:path');
 const [online, offline, output] = process.argv.slice(2);
 
 async function main() {
-    const browser = await chromium.launch({channel: 'msedge', headless: true});
+    const browser = await chromium.launch(process.env.CHROMIUM_BIN
+        ? {executablePath:process.env.CHROMIUM_BIN, headless:true}
+        : {channel:'msedge', headless:true});
     try {
         const page = await browser.newPage();
         const findings = {browser: browser.version(), consultas: []};
@@ -44,7 +46,7 @@ async function main() {
         assert.equal(risks.mode, 'document_comparison');
         assert.equal(risks.citations.length, 6);
         const deadline = await ask('pims', '¿Cuál es el plazo legal exacto en días hábiles para rectificar matrícula?');
-        assert.equal(deadline.coverage, 'partial');
+        assert.equal(deadline.coverage, 'evidence_found');
         for (const [question, section] of [
             ['Ya se verificó la identidad. Para rectificar la fecha de nacimiento en matrícula, ¿a quién se deriva y qué registra el operador?', '3'],
             ['La acreditación de identidad está pendiente. ¿Qué hace el operador de recepción?', '2']]) {
@@ -54,7 +56,50 @@ async function main() {
         }
         assert(findings.consultas.some(result => result.mode === 'document_selection'));
         assert.equal((await ask('pims', '¿Cuántos satélites orbitan Júpiter?')).coverage, 'insufficient_evidence');
+        for (const [question, expected] of [
+            ['¿Cuáles fueron las no conformidades de la auditoría de 2024?', '3 hallazgos'],
+            ['¿Cuántas no conformidades de 2024 se subsanaron en 2025 y cuáles fueron?', '2 cierres verificados'],
+            ['¿Qué acción se tomó para cada hallazgo cerrado y con qué evidencia se verificó?', 'AUD-EV-2'],
+            ['¿Qué hallazgos seguían pendientes al cierre de 2025 y quién era responsable?', 'Custodia documental'],
+            ['¿Cuál fue el avance de cada auditoría?', '2 con cierre verificado y 2 pendientes'],
+            ['¿Qué hallazgos se detectaron por primera vez en 2025?', 'NC-2025-01']
+        ]) {
+            const data = await ask('auditoria', question);
+            assert(data.answer.includes(expected),data.answer);
+        }
+        async function openCitation(expected) {
+            const message = page.locator('#conversation article.assistant').last();
+            await message.locator('details').last().locator('summary').click();
+            await message.getByText('Abrir documento y apartado').first().click();
+            await page.waitForFunction(text => document.querySelector('#conversation article.assistant:last-child .document-view')?.textContent.includes(text), expected);
+            await message.locator('.document-view [aria-label="Apartado citado"]').waitFor();
+        }
+        await openCitation('AUD-REG-2025');
+        await login(online, '/dpo');
+        await page.locator('[data-panel="documentsPanel"]').click();
+        await page.locator('#docList option').first().waitFor({state:'attached'});
+        await page.locator('#openDoc').click();
+        await page.locator('#docContents p').first().waitFor();
+        for (const [name,value] of Object.entries({code:'ENSAYO-CARGA',title:'Muestra de carga',period:'2025',
+                version:'1.0',date:'2025-12-15',owner:'Auditor del ensayo',state:'Simulado'})) {
+            await page.locator('#docUpload [name='+name+']').fill(value);
+        }
+        await page.locator('#docUpload input[type=file]').setInputFiles({name:'prueba.md',mimeType:'text/markdown',
+            buffer:Buffer.from('## 1. Indicador singular\n\nEl testigo de revisión se denomina azurquince.')});
+        await page.locator('#docUpload button').click();
+        await page.getByText('Documento importado: 1 apartados.').waitFor();
+        await page.locator('#openDoc').click();
+        await page.locator('#docContents').getByText(/azurquince/).waitFor();
+        await login(online,'/agente');
+        const uploaded = await ask('pims','ENSAYO-CARGA: ¿dónde aparece azurquince?');
+        assert(uploaded.answer.includes('azurquince'));
+        await openCitation('ENSAYO-CARGA');
+        findings.carga = {codigo:'ENSAYO-CARGA', dato:'azurquince', listado:true, citaAbierta:true};
+        findings.citaAuditoriaAbierta = true;
         await login(offline, '/agente');
+        const auditBackup = await ask('auditoria','¿Cuántas no conformidades de 2024 se subsanaron en 2025?');
+        assert.equal(auditBackup.mode,'audit_records');
+        assert.match(auditBackup.answer,/2 cierres verificados/);
         const backup = await ask('pims', '¿Qué referencias cita D30?');
         assert.equal(backup.mode, 'retrieval_only');
         assert.match(findings.consultas.at(-1).indicador, /documental/);

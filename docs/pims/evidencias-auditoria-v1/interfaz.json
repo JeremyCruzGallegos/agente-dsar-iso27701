@@ -1,0 +1,753 @@
+{
+  "browser": "158.0.4370.61",
+  "consultas": [
+    {
+      "question": "¿Qué cláusulas o controles cita el plan de capacitación D30?",
+      "mode": "retrieval_only",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Coincidencia documental para revisión [1]\nResponsable propuesto: Coordinación de privacidad. Referencia según la guía del curso: 7.2, 7.3 y A.3.17.",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D30 — Plan de capacitación y concienciación · v0.2 · simulación académica",
+          "apartado": "ficha — Ficha documental y referencias de curso",
+          "origen": {
+            "file": "plantillas/D30.docx",
+            "locator": "Antes del primer apartado",
+            "status": "imported",
+            "template": "Plan_de_capacitacion_y_concienciacion_ES.docx",
+            "version": "0.2"
+          }
+        }
+      ],
+      "indicador": "Consulta documental · sin conclusión generada."
+    },
+    {
+      "question": "D30: ¿qué criterio de seguimiento se propone para el refuerzo pendiente en la tabla?",
+      "mode": "document_selection",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Tabla 1, fila 2: Campo del registro propuesto: Refuerzo pendiente | Criterio de seguimiento: Repetir el ejercicio de cierre con una segunda constancia simulada [1]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D30 — Plan de capacitación y concienciación · v0.2 · simulación académica",
+          "apartado": "3 — Coordinador y control de competencia",
+          "origen": {
+            "file": "plantillas/D30.docx",
+            "locator": "3. Coordinador y control de competencia",
+            "status": "imported",
+            "template": "Plan_de_capacitacion_y_concienciacion_ES.docx",
+            "version": "0.2"
+          }
+        }
+      ],
+      "indicador": "Pasajes seleccionados por qwen2.5:1.5b · texto del ejercicio académico"
+    },
+    {
+      "question": "Compara los índices iniciales y residuales de R01, R02 y R03",
+      "mode": "document_comparison",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Riesgo | Índice inicial | Residual previsto | Estado de aceptación\nR01 | 6 [1] | 4 [4] | Pendiente del propietario [4]\nR02 | 5 [2] | 3 [5] | Pendiente del propietario [5]\nR03 | 4 [3] | 3 [6] | Pendiente del propietario [6]\nEl residual previsto es una meta cuya eficacia requiere verificación.",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D13 — Evaluación de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R01 — Entrega a tercero",
+          "origen": {
+            "file": "plantillas/D13.xlsx",
+            "locator": "Matrícula, fila 3 (R01)",
+            "status": "imported",
+            "template": "Apendice_1_Cuadro_de_evaluacion_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        },
+        {
+          "id": 4,
+          "documento": "PIMS-SIM-D15-MAT — Tratamiento de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R01 — Entrega a tercero",
+          "origen": {
+            "file": "plantillas/D15-MAT.xlsx",
+            "locator": "Matrícula, fila 3 (R01)",
+            "status": "imported",
+            "template": "Apendice_2_Cuadro_de_tratamiento_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-D13 — Evaluación de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R02 — Rectificación errónea",
+          "origen": {
+            "file": "plantillas/D13.xlsx",
+            "locator": "Matrícula, fila 4 (R02)",
+            "status": "imported",
+            "template": "Apendice_1_Cuadro_de_evaluacion_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-D15-MAT — Tratamiento de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R02 — Rectificación errónea",
+          "origen": {
+            "file": "plantillas/D15-MAT.xlsx",
+            "locator": "Matrícula, fila 4 (R02)",
+            "status": "imported",
+            "template": "Apendice_2_Cuadro_de_tratamiento_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-D13 — Evaluación de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R03 — Cierre sin constancia",
+          "origen": {
+            "file": "plantillas/D13.xlsx",
+            "locator": "Matrícula, fila 5 (R03)",
+            "status": "imported",
+            "template": "Apendice_1_Cuadro_de_evaluacion_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        },
+        {
+          "id": 6,
+          "documento": "PIMS-SIM-D15-MAT — Tratamiento de riesgos de matrícula · v0.1 · simulación académica",
+          "apartado": "R03 — Cierre sin constancia",
+          "origen": {
+            "file": "plantillas/D15-MAT.xlsx",
+            "locator": "Matrícula, fila 5 (R03)",
+            "status": "imported",
+            "template": "Apendice_2_Cuadro_de_tratamiento_de_riesgos_ES.xlsx",
+            "version": "0.1"
+          }
+        }
+      ],
+      "indicador": "Comparación documental de las matrices importadas."
+    },
+    {
+      "question": "¿Cuál es el plazo legal exacto en días hábiles para rectificar matrícula?",
+      "mode": "document_selection",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "El plazo legal para atender una solicitud de rectificación, actualización o inclusión es de 10 días hábiles (art. 69.3). El titular puede pedir que se corrijan datos inexactos, erróneos o falsos, que se actualicen los modificados, o que se incluya la información faltante. Debe indicar el dato y adjuntar el sustento (arts. 79 a 81). Tras la corrección se notifica a los terceros que recibieron el dato (PIM-PRO-004). [1]\n\n| Información | 8 días hábiles (art. 69.1 del Reglamento); no admite ampliación | 5 días hábiles | [5]\n\n| Portabilidad | 20 días hábiles: el Reglamento la define como manifestación del acceso (art. 76.1) y no fija plazo propio * | 15 días hábiles | [5]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-PIM-PRO-003 — Derechos de acceso, rectificación y supresión (ARCO) · v1.0 · simulación académica",
+          "apartado": "4 — Reglas por derecho",
+          "origen": {
+            "file": "derechos/08_Politicas_procedimientos_y_registros_ARCO.md",
+            "locator": "4. Reglas por derecho",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-PIM-PRO-001 — Procedimiento y plazos de atención de solicitudes · v1.0 · simulación académica",
+          "apartado": "4 — Plazos de atención",
+          "origen": {
+            "file": "derechos/11_Procedimiento_y_plazos_de_atencion_de_solicitudes.md",
+            "locator": "4. Plazos de atención",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Pasajes seleccionados por qwen2.5:1.5b · texto del ejercicio académico"
+    },
+    {
+      "question": "Ya se verificó la identidad. Para rectificar la fecha de nacimiento en matrícula, ¿a quién se deriva y qué registra el operador?",
+      "mode": "document_selection",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Con la identidad verificada, el operador deriva al responsable funcional de matrícula y registra destinatario, fecha y estado. [1]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D20 — Atención de derechos de los titulares · v0.1 · simulación académica",
+          "apartado": "3 — Derivación y rectificación de fecha de nacimiento en matrícula",
+          "origen": {
+            "file": "D20.md",
+            "locator": "3. Derivación y rectificación de fecha de nacimiento en matrícula",
+            "status": "imported",
+            "template": null,
+            "version": "0.1"
+          }
+        }
+      ],
+      "indicador": "Pasajes seleccionados por qwen2.5:1.5b · texto del ejercicio académico"
+    },
+    {
+      "question": "La acreditación de identidad está pendiente. ¿Qué hace el operador de recepción?",
+      "mode": "retrieval_only",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Coincidencia documental para revisión [1]\nEl operador asigna un código y registra fecha, derecho solicitado, sistema afectado, descripción y canal de respuesta. Acusa recibo por el canal acordado. Verifica la identidad mediante el canal autenticado del ejercicio y, cuando actúa un representante, su facultad para solicitar la actuación. Registra el resultado de la verificación. Si falta acreditación o información indispensable, especifica qué falta, comunica cómo aportarlo y deja el expediente pendiente. Restringe el acceso al expediente al personal encargado.",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D20 — Atención de derechos de los titulares · v0.1 · simulación académica",
+          "apartado": "2 — Recepción y acreditación de identidad pendiente",
+          "origen": {
+            "file": "D20.md",
+            "locator": "2. Recepción y acreditación de identidad pendiente",
+            "status": "imported",
+            "template": null,
+            "version": "0.1"
+          }
+        }
+      ],
+      "indicador": "Consulta documental · sin conclusión generada."
+    },
+    {
+      "question": "¿Cuántos satélites orbitan Júpiter?",
+      "mode": "retrieval_only",
+      "model": null,
+      "coverage": "insufficient_evidence",
+      "answer": "No se encontró sustento suficiente en la documentación indexada. No corresponde inventar una conclusión; incorpora una fuente aplicable o reformula el caso.",
+      "fuentes": [],
+      "indicador": "Sin evidencia para esta consulta."
+    },
+    {
+      "question": "¿Cuáles fueron las no conformidades de la auditoría de 2024?",
+      "mode": "audit_model",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Corte 2024: 3 hallazgos originados en 2024.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Abierto [1]. Sin evidencia de cierre verificado.\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Abierto [2]. Sin evidencia de cierre verificado.\nNC-2024-03 · Copias · M24-C con dos copias vigentes. Retirar duplicados y revisar el inventario. Responsable: Custodia documental. Abierto [3]. Sin evidencia de cierre verificado.\nInterpretación seleccionada por el modelo: La revisión de NC-2024-02 corresponde a Gestión de matrícula y la fila sigue sin cierre acreditado [2]. La revisión de NC-2024-03 corresponde a Custodia documental y la fila sigue sin cierre acreditado [3]. La revisión de NC-2024-01 corresponde a Recepción y la fila sigue sin cierre acreditado [1].",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-03 — NC-2024-03",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 5 (NC-2024-03)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental e interpretación seleccionada por qwen2.5:1.5b"
+    },
+    {
+      "question": "¿Cuántas no conformidades de 2024 se subsanaron en 2025 y cuáles fueron?",
+      "mode": "audit_records",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Corte 2025: 2 cierres verificados originados en 2024.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Cierre verificado [1]. Detección inicial [2]. Verificación 2025-04-22: AUD-EV-1 [3]\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Cierre verificado [4]. Detección inicial [5]. Verificación 2025-09-18: AUD-EV-2 [6]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-EV-1 — Acta de verificación NC-2024-01 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-EV-1.md",
+            "locator": "1. NC-2024-01",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 4,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 6,
+          "documento": "PIMS-SIM-AUD-EV-2 — Acta de verificación NC-2024-02 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-EV-2.md",
+            "locator": "1. NC-2024-02",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental de auditoría · respaldo de los registros"
+    },
+    {
+      "question": "¿Qué acción se tomó para cada hallazgo cerrado y con qué evidencia se verificó?",
+      "mode": "audit_model",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Corte 2025: 2 cierres verificados.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Cierre verificado [1]. Detección inicial [2]. Verificación 2025-04-22: AUD-EV-1 [3]\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Cierre verificado [4]. Detección inicial [5]. Verificación 2025-09-18: AUD-EV-2 [6]\nInterpretación seleccionada por el modelo: NC-2024-02 cuenta con un acta de comprobación [6].",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-EV-1 — Acta de verificación NC-2024-01 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-EV-1.md",
+            "locator": "1. NC-2024-01",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 4,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 6,
+          "documento": "PIMS-SIM-AUD-EV-2 — Acta de verificación NC-2024-02 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-EV-2.md",
+            "locator": "1. NC-2024-02",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental e interpretación seleccionada por qwen2.5:1.5b"
+    },
+    {
+      "question": "¿Qué hallazgos seguían pendientes al cierre de 2025 y quién era responsable?",
+      "mode": "audit_model",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Corte 2025: 2 hallazgos pendientes.\nNC-2024-03 · Copias · M24-C con dos copias vigentes. Retirar duplicados y revisar el inventario. Responsable: Custodia documental. En proceso [1]. Detección inicial [2]. Sin evidencia de cierre verificado.\nNC-2025-01 · Derivación · M25-D sin destinatario. Agregar destinatario a la hoja de derivación. Responsable: Responsable funcional. Abierto [3]. Sin evidencia de cierre verificado.\nInterpretación seleccionada por el modelo: La revisión de NC-2025-01 corresponde a Responsable funcional y la fila sigue sin cierre acreditado [3].",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-03 — NC-2024-03",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 5 (NC-2024-03)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-03 — NC-2024-03",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 5 (NC-2024-03)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2025-01 — NC-2025-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 6 (NC-2025-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental e interpretación seleccionada por qwen2.5:1.5b"
+    },
+    {
+      "question": "¿Cuál fue el avance de cada auditoría?",
+      "mode": "audit_model",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "Corte 2024: 3 hallazgos. 0 con cierre verificado y 3 pendientes.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Abierto [1]. Sin evidencia de cierre verificado.\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Abierto [2]. Sin evidencia de cierre verificado.\nNC-2024-03 · Copias · M24-C con dos copias vigentes. Retirar duplicados y revisar el inventario. Responsable: Custodia documental. Abierto [3]. Sin evidencia de cierre verificado.\nCorte 2025: 4 hallazgos. 2 con cierre verificado y 2 pendientes.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Cierre verificado [4]. Detección inicial [1]. Verificación 2025-04-22: AUD-EV-1 [5]\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Cierre verificado [6]. Detección inicial [2]. Verificación 2025-09-18: AUD-EV-2 [7]\nNC-2024-03 · Copias · M24-C con dos copias vigentes. Retirar duplicados y revisar el inventario. Responsable: Custodia documental. En proceso [8]. Detección inicial [3]. Sin evidencia de cierre verificado.\nNC-2025-01 · Derivación · M25-D sin destinatario. Agregar destinatario a la hoja de derivación. Responsable: Responsable funcional. Abierto [9]. Sin evidencia de cierre verificado.\nInterpretación seleccionada por el modelo: La revisión de NC-2024-02 corresponde a Gestión de matrícula y la fila sigue sin cierre acreditado [2]. NC-2024-01 cuenta con un acta de comprobación [5]. NC-2024-02 cuenta con un acta de comprobación [7].",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-03 — NC-2024-03",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 5 (NC-2024-03)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 4,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-AUD-EV-1 — Acta de verificación NC-2024-01 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-EV-1.md",
+            "locator": "1. NC-2024-01",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 6,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 7,
+          "documento": "PIMS-SIM-AUD-EV-2 — Acta de verificación NC-2024-02 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-EV-2.md",
+            "locator": "1. NC-2024-02",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 8,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-03 — NC-2024-03",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 5 (NC-2024-03)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 9,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2025-01 — NC-2025-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 6 (NC-2025-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental e interpretación seleccionada por qwen2.5:1.5b"
+    },
+    {
+      "question": "¿Qué hallazgos se detectaron por primera vez en 2025?",
+      "mode": "audit_records",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Corte 2025: 1 hallazgos originados en 2025.\nNC-2025-01 · Derivación · M25-D sin destinatario. Agregar destinatario a la hoja de derivación. Responsable: Responsable funcional. Abierto [1]. Sin evidencia de cierre verificado.",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2025-01 — NC-2025-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 6 (NC-2025-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental de auditoría · respaldo de los registros"
+    },
+    {
+      "question": "ENSAYO-CARGA: ¿dónde aparece azurquince?",
+      "mode": "document_selection",
+      "model": "qwen2.5:1.5b",
+      "coverage": "evidence_found",
+      "answer": "El testigo de revisión se denomina azurquince. [1]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-ENSAYO-CARGA — Muestra de carga · v1.0 · simulación académica",
+          "apartado": "1 — Indicador singular",
+          "origen": {
+            "file": "prueba.md",
+            "locator": "1. Indicador singular",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Pasajes seleccionados por qwen2.5:1.5b · texto del ejercicio académico"
+    },
+    {
+      "question": "¿Cuántas no conformidades de 2024 se subsanaron en 2025?",
+      "mode": "audit_records",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Corte 2025: 2 cierres verificados originados en 2024.\nNC-2024-01 · Recepción · M24-A sin resultado de acreditación. Incluir campo de resultado en el acuse. Responsable: Recepción. Cierre verificado [1]. Detección inicial [2]. Verificación 2025-04-22: AUD-EV-1 [3]\nNC-2024-02 · Cierre · M24-B sin constancia de comunicación. Exigir referencia de entrega en la revisión de cierre. Responsable: Gestión de matrícula. Cierre verificado [4]. Detección inicial [5]. Verificación 2025-09-18: AUD-EV-2 [6]",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 2,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-01 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 3 (NC-2024-01)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 3,
+          "documento": "PIMS-SIM-AUD-EV-1 — Acta de verificación NC-2024-01 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-01",
+          "origen": {
+            "file": "auditoria/AUD-EV-1.md",
+            "locator": "1. NC-2024-01",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 4,
+          "documento": "PIMS-SIM-AUD-REG-2025 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2025.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 5,
+          "documento": "PIMS-SIM-AUD-REG-2024 — Hallazgos y acciones al corte · v1.0 · simulación académica",
+          "apartado": "NC-2024-02 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-REG-2024.xlsx",
+            "locator": "Seguimiento, fila 4 (NC-2024-02)",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        },
+        {
+          "id": 6,
+          "documento": "PIMS-SIM-AUD-EV-2 — Acta de verificación NC-2024-02 · v1.0 · simulación académica",
+          "apartado": "1 — NC-2024-02",
+          "origen": {
+            "file": "auditoria/AUD-EV-2.md",
+            "locator": "1. NC-2024-02",
+            "status": "imported",
+            "template": null,
+            "version": "1.0"
+          }
+        }
+      ],
+      "indicador": "Conteo documental de auditoría · respaldo de los registros"
+    },
+    {
+      "question": "¿Qué referencias cita D30?",
+      "mode": "retrieval_only",
+      "model": null,
+      "coverage": "evidence_found",
+      "answer": "Fragmento recuperado [1]\nResponsable propuesto: Coordinación de privacidad. Referencia según la guía del curso: 7.2, 7.3 y A.3.17.",
+      "fuentes": [
+        {
+          "id": 1,
+          "documento": "PIMS-SIM-D30 — Plan de capacitación y concienciación · v0.2 · simulación académica",
+          "apartado": "ficha — Ficha documental y referencias de curso",
+          "origen": {
+            "file": "plantillas/D30.docx",
+            "locator": "Antes del primer apartado",
+            "status": "imported",
+            "template": "Plan_de_capacitacion_y_concienciacion_ES.docx",
+            "version": "0.2"
+          }
+        }
+      ],
+      "indicador": "Consulta documental · sin conclusión generada."
+    }
+  ],
+  "carga": {
+    "codigo": "ENSAYO-CARGA",
+    "dato": "azurquince",
+    "listado": true,
+    "citaAbierta": true
+  },
+  "citaAuditoriaAbierta": true,
+  "oposicion": {
+    "ticket": "DSAR-3455B713",
+    "decision_simulada": "Simulación D20 §7: se admite la oposición al uso complementario de matrícula. Se mantiene el registro principal.",
+    "estado": "Completado",
+    "historial": "6/12/2026, 8:33:55 p. m. · Estado actualizado · Completado6/12/2026, 8:33:54 p. m. · Estado actualizado · Completado6/12/2026, 8:33:53 p. m. · Estado actualizado · Completado6/12/2026, 8:33:51 p. m. · Solicitud registrada · Completado"
+  }
+}

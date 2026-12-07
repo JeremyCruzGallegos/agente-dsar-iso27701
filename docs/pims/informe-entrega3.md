@@ -1,4 +1,6 @@
-# Entrega 3 · resultados del ensayo de matrícula
+# Historial · resultados del ensayo de matrícula del 23 de noviembre
+
+[Guía vigente y evidencias de auditoría 2024–2025](auditoria-entrega.md)
 
 **23 de noviembre de 2026.** La línea base `a9420a4` tenía 11 documentos y 38 apartados. Con los mismos documentos, la nueva carga conserva los 38 identificadores y agrega siete fichas Word. D30 pasa a v0.2 e incorpora una tabla propuesta de seguimiento. La nota de procedencia identifica archivo, versión, plantilla declarada y ubicación.
 

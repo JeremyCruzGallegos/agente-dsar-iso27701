@@ -2,12 +2,16 @@
 
 El equipo puede atender un caso de rectificación y verificar, en pantalla, la sección que respalda la orientación del agente. El escenario, los roles, los expedientes y la valoración de riesgos corresponden a una implementación universitaria simulada. La identificación de cláusulas y controles sigue la Guía de implementación y trazabilidad, revisión 2, y el diagrama compartidos en el curso.
 
+## Expediente de auditoría 2024–2025
+
+[Planes, registros, arquitectura, preguntas y pasos para la exposición](auditoria-entrega.md). La demo carga 37 documentos y 192 apartados antes de incorporar archivos del panel.
+
 ## Recorrido de la tercera entrega
 
 1. Abre [el catálogo](catalogo.json), localiza D30 y lee el nombre de la plantilla docente. En [D30.docx](plantillas/D30.docx) v0.2 señala el párrafo «Responsable propuesto» anterior al §1. Selecciona **Procedimientos del PIMS** en el chat y pregunta «¿Qué cláusulas o controles cita el plan de capacitación D30?». Abre la evidencia y contrasta archivo, localizador y texto con el Word. La atribución de 7.2, 7.3 y A.3.17 corresponde al material académico.
 2. En una conversación nueva pregunta por el refuerzo pendiente en la tabla de D30. En §3, tabla 1, busca el encabezado «Criterio de seguimiento» y coteja el texto de la segunda fila. La importación conserva también el orden respecto al párrafo anterior.
 3. Abre las hojas **Matrícula** de [D13](plantillas/D13.xlsx) y [D15-MAT](plantillas/D15-MAT.xlsx). En **Registros del ejercicio** pide comparar los índices iniciales y residuales de R01, R02 y R03. Sigue las citas al código y fila de cada hoja. Los residuales son objetivos previstos. La columna de aceptación identifica la decisión que sigue pendiente.
-4. En **Procedimientos del PIMS** pide el plazo legal exacto en días hábiles para rectificar matrícula. Muestra el indicador de cobertura parcial. Repite la pregunta de derivación con identidad verificada y con acreditación pendiente, en conversaciones distintas. Abre D20 §§3 y 2, respectivamente.
+4. En **Procedimientos del PIMS** pide el plazo legal exacto en días hábiles para rectificar matrícula. Abre PIM-PRO-003 §4 para localizar el fundamento de la respuesta general. Si limitas la pregunta al documento D20, el chat indica cobertura parcial. Repite la pregunta de derivación con identidad verificada y con acreditación pendiente, en conversaciones distintas. Abre D20 §§3 y 2, respectivamente.
 5. En **Registrar solicitud**, selecciona **Oposición** e introduce un titular del ensayo. En el panel DPO filtra por **Oposición**, abre el ticket y muestra el estado recibido. Revisa identidad y tratamiento en el ejercicio, documenta el motivo y alcance de la decisión con referencia a D20 §7 y abre la constancia PDF. El ticket y la bitácora permiten seguir el ensayo.
 6. Muestra [la minuta y la matriz de seguimiento](coordinacion-entrega3.md). Los asuntos pendientes requieren evidencia del grupo correspondiente.
 

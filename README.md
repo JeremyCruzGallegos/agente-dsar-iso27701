@@ -1,7 +1,9 @@
 # Agente normativo y de derechos — ISO/IEC 27001/27701
 
 Proyecto académico para analizar casos de derechos y privacidad en el contexto universitario.
-El agente consulta PostgreSQL. En el ejercicio PIMS de matrícula, Ollama selecciona pasajes de los documentos y la aplicación muestra el texto con su versión y apartado. La consulta normativa conserva su flujo de análisis con citas. La demostración carga once documentos académicos y sus registros.
+El agente consulta PostgreSQL. En el ejercicio PIMS de matrícula, Ollama selecciona pasajes de los documentos y la aplicación muestra el texto con su versión y apartado. La consulta normativa conserva su flujo de análisis con citas. La demostración carga 37 documentos con 192 apartados. En el panel DPO, «Documentos y registros» permite consultar el expediente y subir un editable. En el chat, selecciona «Auditoría 2024–2025» para calcular los cierres por hallazgo.
+
+[Expediente de auditoría, arquitectura y guía de demostración](docs/pims/auditoria-entrega.md)
 
 [Guía de demostración, correspondencia con las plantillas y resultados de prueba](docs/pims/README.md)
 

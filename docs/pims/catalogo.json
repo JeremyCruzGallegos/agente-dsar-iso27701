@@ -5,7 +5,10 @@
     "file": "plantillas/D11.docx",
     "template": "Procedimiento_para_control_de_documentos_y_registros_ES.docx",
     "kind": "procedimiento",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D12",
@@ -13,7 +16,10 @@
     "file": "plantillas/D12.docx",
     "template": "Metodologia_de_evaluacion_y_tratamiento_de_riesgos_ES.docx",
     "kind": "procedimiento",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D15-PLAN",
@@ -21,7 +27,10 @@
     "file": "plantillas/D15-PLAN.docx",
     "template": "Plan_de_tratamiento_del_riesgo_ES.docx",
     "kind": "procedimiento",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D13-INF",
@@ -29,7 +38,10 @@
     "file": "plantillas/D13-INF.docx",
     "template": "Apendice_3_Informe_sobre_evaluacion_y_tratamiento_ES.docx",
     "kind": "registro",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D30",
@@ -37,7 +49,10 @@
     "file": "plantillas/D30.docx",
     "template": "Plan_de_capacitacion_y_concienciacion_ES.docx",
     "kind": "procedimiento",
-    "version": "0.2"
+    "version": "0.2",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D34",
@@ -45,7 +60,10 @@
     "file": "plantillas/D34.docx",
     "template": "Procedimiento_para_medidas_correctivas_ES.docx",
     "kind": "procedimiento",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D34-AC01",
@@ -53,7 +71,10 @@
     "file": "plantillas/D34-AC01.docx",
     "template": "Apendice_Formulario_para_medidas_correctivas_ES.docx",
     "kind": "registro",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D13",
@@ -61,7 +82,10 @@
     "file": "plantillas/D13.xlsx",
     "template": "Apendice_1_Cuadro_de_evaluacion_de_riesgos_ES.xlsx",
     "kind": "registro",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D15-MAT",
@@ -69,7 +93,10 @@
     "file": "plantillas/D15-MAT.xlsx",
     "template": "Apendice_2_Cuadro_de_tratamiento_de_riesgos_ES.xlsx",
     "kind": "registro",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "D20",
@@ -77,7 +104,10 @@
     "file": "D20.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "SIM-001",
@@ -85,7 +115,10 @@
     "file": "D20-caso-rectificacion.md",
     "template": null,
     "kind": "registro",
-    "version": "0.1"
+    "version": "0.1",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Equipo académico del PIMS"
   },
   {
     "code": "SGSI-POL-001",
@@ -93,7 +126,10 @@
     "file": "derechos/01_Politica_de_seguridad_de_la_informacion.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "SGSI-PRO-001",
@@ -101,7 +137,10 @@
     "file": "derechos/02_Procedimiento_identificacion_de_requisitos.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "SGSI-REG-001",
@@ -109,7 +148,10 @@
     "file": "derechos/03_Lista_de_requisitos_legales_normativos_contractuales.md",
     "template": null,
     "kind": "registro",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-POL-001",
@@ -117,7 +159,10 @@
     "file": "derechos/04_Politica_de_privacidad.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-REG-001",
@@ -125,7 +170,10 @@
     "file": "derechos/05_Obligaciones_legales_con_los_titulares.md",
     "template": null,
     "kind": "registro",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-FOR-001",
@@ -133,7 +181,10 @@
     "file": "derechos/06_Avisos_y_clausulas_informativas_de_privacidad.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-PRO-002",
@@ -141,7 +192,10 @@
     "file": "derechos/07_Procedimiento_revocacion_consentimiento_y_oposicion.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-PRO-003",
@@ -149,7 +203,10 @@
     "file": "derechos/08_Politicas_procedimientos_y_registros_ARCO.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-PRO-004",
@@ -157,7 +214,10 @@
     "file": "derechos/09_Procedimiento_notificacion_de_cambios_a_terceros.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-FOR-002",
@@ -165,7 +225,10 @@
     "file": "derechos/10_Formato_entrega_de_copia_y_portabilidad_de_PII.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-PRO-001",
@@ -173,7 +236,10 @@
     "file": "derechos/11_Procedimiento_y_plazos_de_atencion_de_solicitudes.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-POL-002",
@@ -181,7 +247,10 @@
     "file": "derechos/12_Obligaciones_sobre_decisiones_automatizadas.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-TAB-001",
@@ -189,7 +258,10 @@
     "file": "derechos/13_Tablas_de_correspondencia_27701_2019_vs_2025.md",
     "template": null,
     "kind": "registro",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-CAS-001",
@@ -197,7 +269,10 @@
     "file": "derechos/14_Casos_de_solicitudes_de_derechos_reales_y_simulados.md",
     "template": null,
     "kind": "registro",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
   },
   {
     "code": "PIM-DIR-001",
@@ -205,6 +280,141 @@
     "file": "derechos/15_Directorio_institucional_y_derivacion_UNSA.md",
     "template": null,
     "kind": "procedimiento",
-    "version": "1.0"
+    "version": "1.0",
+    "period": "2026",
+    "state": "Propuesta académica",
+    "owner": "Grupo 8"
+  },
+  {
+    "code": "AUD-PROG",
+    "title": "Programa bienal de auditoría del PIMS",
+    "kind": "procedimiento",
+    "period": "2024–2025",
+    "date": "2024-02-05",
+    "owner": "Coordinación de auditoría",
+    "state": "Programado",
+    "version": "1.0",
+    "file": "auditoria/AUD-PROG.md",
+    "template": null
+  },
+  {
+    "code": "AUD-EV-1",
+    "title": "Acta de verificación NC-2024-01",
+    "kind": "registro",
+    "period": "2025",
+    "date": "2025-04-22",
+    "owner": "Auditor revisor",
+    "state": "Verificado en ensayo",
+    "version": "1.0",
+    "file": "auditoria/AUD-EV-1.md",
+    "template": null
+  },
+  {
+    "code": "AUD-EV-2",
+    "title": "Acta de verificación NC-2024-02",
+    "kind": "registro",
+    "period": "2025",
+    "date": "2025-09-18",
+    "owner": "Auditor revisor",
+    "state": "Verificado en ensayo",
+    "version": "1.0",
+    "file": "auditoria/AUD-EV-2.md",
+    "template": null
+  },
+  {
+    "code": "AUD-REG-2024",
+    "title": "Hallazgos y acciones al corte",
+    "kind": "registro",
+    "period": "2024",
+    "date": "2024-12-15",
+    "owner": "Auditor revisor",
+    "state": "Corte del ejercicio",
+    "version": "1.0",
+    "file": "auditoria/AUD-REG-2024.xlsx",
+    "template": null
+  },
+  {
+    "code": "AUD-PLAN-2024",
+    "title": "Plan anual de auditoría",
+    "kind": "procedimiento",
+    "period": "2024",
+    "date": "2024-03-01",
+    "owner": "Auditor líder",
+    "state": "Plan del ensayo",
+    "version": "1.0",
+    "file": "auditoria/AUD-PLAN-2024.md",
+    "template": null
+  },
+  {
+    "code": "AUD-RES-2024",
+    "title": "Informe de resultados",
+    "kind": "registro",
+    "period": "2024",
+    "date": "2024-11-05",
+    "owner": "Auditor líder",
+    "state": "Emitido en simulación",
+    "version": "1.0",
+    "file": "auditoria/AUD-RES-2024.md",
+    "template": null
+  },
+  {
+    "code": "AUD-AVA-2024",
+    "title": "Informe de avance",
+    "kind": "registro",
+    "period": "2024",
+    "date": "2024-12-15",
+    "owner": "Auditor líder",
+    "state": "Emitido en simulación",
+    "version": "1.0",
+    "file": "auditoria/AUD-AVA-2024.md",
+    "template": null
+  },
+  {
+    "code": "AUD-REG-2025",
+    "title": "Hallazgos y acciones al corte",
+    "kind": "registro",
+    "period": "2025",
+    "date": "2025-12-15",
+    "owner": "Auditor revisor",
+    "state": "Corte del ejercicio",
+    "version": "1.0",
+    "file": "auditoria/AUD-REG-2025.xlsx",
+    "template": null
+  },
+  {
+    "code": "AUD-PLAN-2025",
+    "title": "Plan anual de auditoría",
+    "kind": "procedimiento",
+    "period": "2025",
+    "date": "2025-03-01",
+    "owner": "Auditor líder",
+    "state": "Plan del ensayo",
+    "version": "1.0",
+    "file": "auditoria/AUD-PLAN-2025.md",
+    "template": null
+  },
+  {
+    "code": "AUD-RES-2025",
+    "title": "Informe de resultados",
+    "kind": "registro",
+    "period": "2025",
+    "date": "2025-11-05",
+    "owner": "Auditor líder",
+    "state": "Emitido en simulación",
+    "version": "1.0",
+    "file": "auditoria/AUD-RES-2025.md",
+    "template": null
+  },
+  {
+    "code": "AUD-AVA-2025",
+    "title": "Informe de avance",
+    "kind": "registro",
+    "period": "2025",
+    "date": "2025-12-15",
+    "owner": "Auditor líder",
+    "state": "Emitido en simulación",
+    "version": "1.0",
+    "file": "auditoria/AUD-AVA-2025.md",
+    "template": null
   }
 ]

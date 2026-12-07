@@ -37,6 +37,13 @@ CREATE TABLE IF NOT EXISTS legal_provisions (
     CONSTRAINT uq_source_provision_code UNIQUE (source_id, provision_code)
 );
 
+CREATE TABLE IF NOT EXISTS pims_headers (
+    source_id INTEGER PRIMARY KEY REFERENCES legal_sources(id) ON DELETE CASCADE,
+    digest VARCHAR(64) NOT NULL UNIQUE,
+    metadata_json JSON NOT NULL,
+    uploaded BOOLEAN NOT NULL DEFAULT FALSE
+);
+
 CREATE TABLE IF NOT EXISTS pims_origins (
     provision_id INTEGER PRIMARY KEY REFERENCES legal_provisions(id) ON DELETE CASCADE,
     file VARCHAR(300) NOT NULL,

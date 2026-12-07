@@ -77,6 +77,14 @@ class LegalProvision(db.Model):
         }
 
 
+class PimsHeader(db.Model):
+    __tablename__ = "pims_headers"
+    source_id = db.Column(db.ForeignKey("legal_sources.id", ondelete="CASCADE"), primary_key=True)
+    digest = db.Column(db.String(64), nullable=False, unique=True)
+    metadata_json = db.Column(db.JSON, nullable=False)
+    uploaded = db.Column(db.Boolean, nullable=False, default=False)
+
+
 class PimsOrigin(db.Model):
     """Procedencia de un apartado importado. No representa una aprobación."""
     __tablename__ = "pims_origins"

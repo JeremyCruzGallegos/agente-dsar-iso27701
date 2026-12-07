@@ -16,7 +16,7 @@ def test_import_repeatedly_preserves_provision_ids(app):
     with app.app_context():
         counts = import_pims()
         ids = [r.id for r in LegalProvision.query.order_by(LegalProvision.id)]
-        assert counts[0] == 26
+        assert counts[0] == 37
         assert counts[1] == len(ids)
         assert import_pims() == counts
         assert [r.id for r in LegalProvision.query.order_by(LegalProvision.id)] == ids
@@ -59,7 +59,7 @@ def ask(client, query, scope='pims'):
 @pytest.mark.parametrize('code,reference', [('D30', '7.2, 7.3 y A.3.17'), ('D11', '7.5.1–7.5.3'), ('D34', '10.2')])
 def test_course_reference_and_origin(app, client, code, reference):
     with app.app_context():
-        assert import_pims() == (26, 169)
+        assert import_pims() == (37, 192)
     data = ask(client, f'¿Qué cláusulas o controles cita el documento {code}?')
     assert reference in data['answer'] and 'guía del curso' in data['answer']
     item = data['evidence'][0]

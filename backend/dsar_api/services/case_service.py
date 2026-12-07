@@ -407,6 +407,14 @@ def analyze(payload):
     except ValueError as exc:
         raise ValidationError(str(exc).replace('query', 'case')) from exc
     scope = payload.get('scope', 'normativa')
+    if scope in ('pims','registros','auditoria') and re.search(
+            r'hallazgo|no conformidad|auditoria|accion.*correctiva|hallazgos? cerrado', _plain(case)):
+        from .audit_findings import answer
+        result = answer(case)
+        audit_service.record('CASE_ANALYSIS', entity_type='legal_provision', detail={'mode':result['mode']})
+        return result
+    if scope == 'auditoria':
+        scope = 'registros'
     if scope not in ('normativa', 'pims', 'registros'):
         raise ValidationError('Selecciona normativa, pims o registros.')
     history = _history(payload.get('history'))

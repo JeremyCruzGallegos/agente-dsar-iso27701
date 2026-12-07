@@ -14,6 +14,7 @@
 <nav class="panel-tabs" aria-label="Secciones del panel">
 <button type="button" data-panel="requestsPanel" aria-pressed="true">1. Solicitudes</button>
 <button type="button" data-panel="subjectPanel" aria-pressed="false">2. Datos del titular</button>
+<button type="button" data-panel="documentsPanel">Documentos y registros</button>
 <button type="button" data-panel="aiPanel" aria-pressed="false">3. Asistente IA</button>
 </nav>
 <section id="requestsPanel" class="panel-section">
@@ -39,6 +40,17 @@
 <div id="subjectData" aria-live="polite"></div><div class="toolbar"><button type="button" id="portableButton" disabled>Descargar datos en JSON</button><button type="button" id="eraseButton" disabled>Solicitar supresión</button></div>
 <form id="rectifyForm" class="hidden"><h3>Corregir datos</h3><label for="subjectName">Nombre corregido</label><input id="subjectName" maxlength="200"><label for="subjectEmail">Correo corregido</label><input id="subjectEmail" type="email" maxlength="254"><button>Guardar rectificación</button></form></section>
 </section>
+<section id="documentsPanel" class="panel-section hidden"><div class="card">
+<h2>Documentos y registros</h2><p>Expediente académico simulado de la UNSA.</p>
+<select id="docList" aria-label="Documento"></select><button type="button" id="openDoc">Abrir documento</button>
+<article id="docContents"></article>
+<h3>Subir documento</h3><form id="docUpload">
+<label>Código<input name="code" pattern="[A-Z0-9][A-Z0-9\-]{1,59}" required></label>
+<label>Título<input name="title" required></label><label>Tipo<select name="kind"><option value="procedimiento">Procedimiento</option><option value="registro">Registro</option></select></label>
+<label>Año o periodo<input name="period" required></label><label>Versión<input name="version" required></label>
+<label>Fecha<input name="date" type="date" required></label><label>Responsable<input name="owner" required></label>
+<label>Estado<input name="state" required></label><label>Editable (DOCX, XLSX, MD)<input type="file" name="file" accept=".md,.docx,.xlsx" required></label>
+<button>Subir documento</button></form><p id="docMessage" role="status"></p></div></section>
 <section id="aiPanel" class="panel-section hidden">
 <section class="card"><h2>Búsqueda documental</h2><p>Describe el caso. Selecciona el ámbito para recuperar normas o apartados importados de los editables del ejercicio.</p>
 <div class="ai-health"><p id="aiStatus" role="status">Comprobando IA local…</p><button type="button" id="refreshAI">Comprobar de nuevo</button></div>
@@ -50,4 +62,4 @@
 <section class="card"><h2>Preparar un texto para revisión</h2><p class="help">Puedes enviar un fragmento encontrado aquí y ocultar coincidencias antes de revisarlo.</p>
 <form id="redactForm"><label for="redactText">Texto a revisar</label><textarea id="redactText" maxlength="20000" required rows="5"></textarea><label for="redactValues">Nombres u otros valores (uno por línea)</label><textarea id="redactValues" rows="2"></textarea><button>Ocultar coincidencias</button></form><pre id="redactResult"></pre></section>
 </section>
-</main></div><script src="/static/dpo.js"></script></body></html>
+</main></div><script src="/static/documents.js"></script><script src="/static/dpo.js"></script></body></html>

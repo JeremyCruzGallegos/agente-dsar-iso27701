@@ -1,4 +1,5 @@
 """Carga las copias de trabajo del ejercicio, manteniendo estables los ID de sus apartados."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -9,7 +10,7 @@ from docx import Document
 from docx.table import Table
 from openpyxl import load_workbook
 
-from ..models.legal_knowledge import PimsOrigin
+from ..models.legal_knowledge import PimsHeader, PimsOrigin
 from ..extensions import db
 from ..models import LegalProvision, LegalSource
 
@@ -22,6 +23,8 @@ def matrix_sections(path):
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
         for sheet in workbook.worksheets:
+            if (sheet.max_row or 0) > 10000 or (sheet.max_column or 0) > 128:
+                raise ValueError('La matriz supera los límites de importación.')
             headers = None
             for number, values in enumerate(sheet.values, 1):
                 if values[0] == 'Código':
@@ -81,6 +84,53 @@ def sections(path):
         yield key, title, '\n'.join(body), f'{key}. {title}'
 
 
+def import_document(item, path, uploaded=False):
+    code = PREFIX + item['code']
+    source = LegalSource.query.filter_by(code=code).one_or_none()
+    if uploaded and source:
+        raise ValueError('Código documental ya registrado.')
+    if source and source.issuing_body != 'Equipo académico del PIMS simulado':
+        raise ValueError(f'El código {code} pertenece a otra fuente.')
+    if source is None:
+        source = LegalSource(code=code)
+        db.session.add(source)
+    source.title = f"{item['title']} · v{item['version']} · simulación académica"
+    source.issuing_body = 'Equipo académico del PIMS simulado'
+    source.notes = item['kind']
+    source.source_type = 'guidance'
+    source.status = 'active'
+    source.jurisdiction = 'Ejercicio de matrícula UNSA'
+    db.session.flush()
+    header = db.session.get(PimsHeader, source.id) or PimsHeader(source_id=source.id)
+    header.metadata_json = {k: v for k, v in item.items() if k != 'template'}
+    header.digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    header.uploaded = uploaded
+    db.session.add(header)
+    previous = {row.provision_code: row for row in source.provisions}
+    seen = set()
+    for order, (key, heading, body, locator) in enumerate(sections(path), 1):
+        if not body or key in seen:
+            raise ValueError(f'Apartado vacío o repetido en {code}: {key}')
+        seen.add(key)
+        row = previous.pop(key, None)
+        if row is None:
+            row = LegalProvision(source=source, provision_code=key)
+            db.session.add(row)
+        origin = row.origin or PimsOrigin(provision=row)
+        db.session.add(origin)
+        origin.file, origin.version = item['file'], item['version']
+        origin.locator, origin.template = locator, item['template']
+        row.heading = heading
+        row.content = body
+        row.sort_order = order
+        row.verified = True  # Texto copiado del archivo identificado en el catálogo académico.
+    if not seen or seen == {'ficha'}:
+        raise ValueError(f'{code} no contiene apartados consultables.')
+    for old in previous.values():
+        db.session.delete(old)
+    return source, len(seen)
+
+
 def import_pims():
     catalog = json.loads((DIRECTORY / 'catalogo.json').read_text(encoding='utf8'))
     expected = {PREFIX + item['code'] for item in catalog}
@@ -91,47 +141,14 @@ def import_pims():
         if db.engine.dialect.name == 'postgresql':
             db.session.execute(text('SELECT pg_advisory_xact_lock(277012025)'))
         PimsOrigin.__table__.create(db.session.connection(), checkfirst=True)
+        PimsHeader.__table__.create(db.session.connection(), checkfirst=True)
         for item in catalog:
-            code = PREFIX + item['code']
-            source = LegalSource.query.filter_by(code=code).one_or_none()
-            if source and source.issuing_body != 'Equipo académico del PIMS simulado':
-                raise ValueError(f'El código {code} pertenece a otra fuente.')
-            if source is None:
-                source = LegalSource(code=code)
-                db.session.add(source)
-            source.title = f"{item['title']} · v{item['version']} · simulación académica"
-            source.issuing_body = 'Equipo académico del PIMS simulado'
-            source.notes = item['kind']
-            source.source_type = 'guidance'
-            source.status = 'active'
-            source.jurisdiction = 'Ejercicio de matrícula UNSA'
-            db.session.flush()
-            previous = {row.provision_code: row for row in source.provisions}
-            seen = set()
-            for order, (key, heading, body, locator) in enumerate(sections(DIRECTORY / item['file']), 1):
-                if not body or key in seen:
-                    raise ValueError(f'Apartado vacío o repetido en {code}: {key}')
-                seen.add(key)
-                row = previous.pop(key, None)
-                if row is None:
-                    row = LegalProvision(source=source, provision_code=key)
-                    db.session.add(row)
-                origin = row.origin or PimsOrigin(provision=row)
-                db.session.add(origin)
-                origin.file, origin.version = item['file'], item['version']
-                origin.locator, origin.template = locator, item['template']
-                row.heading = heading
-                row.content = body
-                row.sort_order = order
-                row.verified = True  # Texto copiado del archivo identificado en el catálogo académico.
-            if not seen or seen == {'ficha'}:
-                raise ValueError(f'{code} no contiene apartados consultables.')
-            for old in previous.values():
-                db.session.delete(old)
-            count += len(seen)
+            _, total = import_document(item, DIRECTORY / item['file'])
+            count += total
         retired = LegalSource.query.filter(
             LegalSource.code.startswith(PREFIX), ~LegalSource.code.in_(expected),
             LegalSource.provisions.any(LegalProvision.origin.has()),
+            ~LegalSource.id.in_(db.select(PimsHeader.source_id).where(PimsHeader.uploaded.is_(True))),
         )
         for source in retired:
             source.status = 'superseded'

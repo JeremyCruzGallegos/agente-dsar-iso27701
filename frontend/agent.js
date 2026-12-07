@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const meta = document.createElement('p'); meta.className = 'help';
             meta.textContent = data.mode === 'generative_rag'
                 ? `Conclusión generada por ${data.model} · confianza ${data.confidence}`
+                : data.mode === 'audit_model' ? 'Conteo documental e interpretación seleccionada por ' + data.model
+                : data.mode === 'audit_records' ? 'Conteo documental de auditoría · respaldo de los registros'
                 : data.mode === 'document_selection' ? `Pasajes seleccionados por ${data.model} · texto del ejercicio académico`
                 : data.coverage === 'partial' ? 'Cobertura parcial · faltan datos en los documentos consultados.'
                 : data.mode === 'document_comparison' && data.citations.length ? 'Comparación documental de las matrices importadas.'
@@ -62,7 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const score = document.createElement('p'); score.className = 'help'; score.textContent = `Similitud temática: ${Number(item.score).toFixed(3)}`;
                 const excerpt = document.createElement('p'); excerpt.className = 'excerpt'; excerpt.textContent = item.excerpt;
                 if (item.origin) score.textContent = `Texto importado del editable · ${item.origin.file} · ${item.origin.locator} · aprobación humana sin acreditar.`;
-                card.append(title, score, excerpt); evidence.append(card);
+                card.append(title, score, excerpt);
+                if (item.origin) {
+                    const open = document.createElement('button');
+                    open.textContent = 'Abrir documento y apartado';
+                    open.onclick = async () => {
+                        try {
+                            const doc = await api('/documents/' + item.source_id);
+                            const section = doc.sections.find(s => s.id === item.provision_id);
+                            if (!section) throw new Error('El apartado ha cambiado.');
+                            let viewer = card.querySelector('.document-view');
+                            if (!viewer) { viewer = document.createElement('div'); viewer.className='document-view'; card.append(viewer); }
+                            renderPimsDocument(viewer,doc,section.id);
+                        } catch (error) { excerpt.textContent = error.message; }
+                    };
+                    card.append(open);
+                }
+                evidence.append(card);
             }
             details.append(summary, evidence); article.append(details);
             const notice = document.createElement('p'); notice.className = 'guide-box'; notice.textContent = data.notice;

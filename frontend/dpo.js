@@ -15,9 +15,30 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPanel(id) {
         document.querySelectorAll('.panel-section').forEach(panel => panel.classList.toggle('hidden', panel.id !== id));
         document.querySelectorAll('[data-panel]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.panel === id)));
+        if (id === 'documentsPanel') loadDocuments().catch(error => message(error.message, true));
         $(id).scrollIntoView?.({behavior: 'smooth', block: 'start'});
     }
     document.querySelectorAll('[data-panel]').forEach(button => { button.onclick = () => showPanel(button.dataset.panel); });
+    async function loadDocuments() {
+        const {data} = await api('/documents');
+        $('docList').replaceChildren(...data.map(d => new Option(
+            [d.code,d.title,d.kind,d.period || 'Periodo sin registrar','v'+d.version,d.state || 'Importado'].join(' · '), d.id)));
+    }
+    $('openDoc').onclick = async () => {
+        try {
+            const {data} = await api('/documents/'+$('docList').value);
+            renderPimsDocument($('docContents'),data);
+        } catch (error) { message(error.message,true); }
+    };
+    operation($('docUpload'), async () => {
+        const session = key;
+        const response = await fetch('/api/documents',{method:'POST',headers:{'X-API-Key':key},
+            body:new FormData($('docUpload'))});
+        if (key !== session) return;
+        const result = await response.json();
+        $('docMessage').textContent = response.ok ? 'Documento importado: '+result.data.sections+' apartados.' : result.error?.message || 'Carga fallida';
+        if (response.ok) { await loadDocuments(); $('docList').value = result.data.id; $('docUpload').reset(); }
+    });
     const guide = {
         Acceso: 'Consulta los datos registrados y usa la IA para localizar documentos. Revisa los fragmentos antes de entregar información.',
         Oposicion: 'Verifica la identidad por el canal acordado. Identifica el tratamiento cuestionado, deriva las dudas sobre continuidad al coordinador y registra el motivo y alcance de la decisión (D20 §7).',
@@ -159,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) { key = ''; throw error; }
     });
     $('logoutButton').onclick = () => {
+        $('docContents').replaceChildren(); $('docList').replaceChildren(); $('docUpload').reset(); $('docMessage').textContent = '';
         key = ''; selected = null; loadedSubject = null; offset = 0; reviewVersion++;
         $('workspace').classList.add('hidden'); $('requestDetail').classList.add('hidden');
         $('rectifyForm').classList.add('hidden'); $('logoutButton').classList.add('hidden'); $('loginForm').classList.remove('hidden');

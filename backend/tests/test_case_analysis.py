@@ -98,6 +98,26 @@ def test_followup_reuses_previous_user_case_but_new_topic_does_not(app):
     assert 'incidente de seguridad' in query
 
 
+def test_compact_prompt_keeps_multiple_citable_passages(app):
+    from dsar_api.services.case_service import _messages
+
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 100
+    app.config['LLM_CONTEXT_MAX_CHARS'] = 1200
+    evidence = [
+        {'id': 1, 'source_type': 'institutional', 'source': 'Política UNSA',
+         'section': 'Acceso', 'excerpt': 'El titular puede solicitar acceso. ' * 90},
+        {'id': 2, 'source_type': 'normative', 'source': 'Norma aplicable',
+         'section': 'Respuesta', 'excerpt': 'Debe verificarse la identidad. ' * 90},
+    ]
+    with app.app_context():
+        messages = _messages('¿Qué hacer ante la solicitud?', [], evidence)
+    assert '25 a 40 palabras' in messages[0]['content']
+    assert 'Citas permitidas: [1], [2]' in messages[0]['content']
+    assert '[1] Política UNSA / Acceso:' in messages[-1]['content']
+    assert '[2] Norma aplicable / Respuesta:' in messages[-1]['content']
+    assert '[extracto abreviado]' in messages[-1]['content']
+
+
 def test_uncited_rejection_claims_are_removed():
     from dsar_api.services.case_service import _remove_unsupported_rejections
     answer, removed = _remove_unsupported_rejections(

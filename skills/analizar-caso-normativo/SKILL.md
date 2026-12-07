@@ -5,6 +5,10 @@ description: Analiza casos universitarios de derechos, privacidad o seguridad us
 
 # Analizar un caso normativo
 
+## Reglas de inferencia breve
+
+Usa solo las disposiciones proporcionadas. Los casos guía orientan, pero no son autoridad. Explica qué significa la evidencia para el caso y cita con el número real de la fuente, por ejemplo [1]. No copies la ficha de la fuente ni inventes obligaciones, plazos o causales de rechazo. Si faltan hechos decisivos, indica el límite.
+
 Identifica primero los hechos, la pregunta y el derecho o proceso posiblemente afectado. Recupera las disposiciones relacionadas desde la base de datos normativa.
 
 Consulta también los casos guía UNSA para reconocer procesos, actores y datos faltantes. Los casos guía sirven para estructurar el razonamiento institucional, pero no son normas, no crean obligaciones y nunca sustituyen una cita de una disposición verificada.

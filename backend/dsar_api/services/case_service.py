@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+from time import monotonic
 import unicodedata
 
 from flask import current_app
@@ -100,10 +101,15 @@ def _evidence(results):
     } for index, result in enumerate(results, 1)]
 
 
-def _skill_rules():
+def _skill_rules(*, compact=False):
     try:
         text = SKILL_PATH.read_text(encoding='utf-8')
-        return re.sub(r'^---.*?---\s*', '', text, flags=re.DOTALL).strip()
+        text = re.sub(r'^---.*?---\s*', '', text, flags=re.DOTALL).strip()
+        if compact:
+            match = re.search(r'## Reglas de inferencia breve\s*(.*?)(?=\n## |\Z)', text, re.DOTALL)
+            if match:
+                return match.group(1).strip()
+        return text
     except OSError:
         return ('Cita toda conclusión con [n]. No inventes obligaciones. '
                 'Indica cuando la evidencia sea insuficiente.')
@@ -111,17 +117,26 @@ def _skill_rules():
 
 def _messages(case, history, evidence, *, followup=False, guides=None):
     max_chars = current_app.config['LLM_CONTEXT_MAX_CHARS']
+    compact = current_app.config['LLM_MAX_OUTPUT_TOKENS'] <= 120
     blocks, used = [], 0
     normative = [item for item in evidence if item['source_type'] in ('normative', 'institutional')]
     # Una conclusión normativa no debe contaminarse con la resolución inventada
     # de un caso de estudio cuando ya existen normas recuperadas.
     prompt_evidence = normative or evidence
-    for item in prompt_evidence:
+    for index, item in enumerate(prompt_evidence):
         label = 'CASO FICTICIO, NO ES NORMA' if item['source_type'] == 'fictitious_case' else item['source_type'].upper()
-        block = (f"[{item['id']}] Tipo: {label}\nFuente: {item['source']}\n"
-                 f"Sección: {item['section'] or 'Sin sección'}\nFragmento:\n{item['excerpt']}")
-        if used + len(block) > max_chars:
-            break
+        header = (f"[{item['id']}] {item['source']} / {item['section'] or 'Sin sección'}: " if compact else
+                  f"[{item['id']}] Tipo: {label}\nFuente: {item['source']}\n"
+                  f"Sección: {item['section'] or 'Sin sección'}\nFragmento:\n")
+        # Reparte el presupuesto para que un apartado largo no excluya a los demás.
+        slots = len(prompt_evidence) - index
+        excerpt_budget = (max_chars - used) // slots - len(header) - 22
+        if excerpt_budget < 80:
+            continue
+        excerpt = item['excerpt'][:excerpt_budget]
+        if len(excerpt) < len(item['excerpt']):
+            excerpt = excerpt.rsplit(' ', 1)[0] + ' [extracto abreviado]'
+        block = header + excerpt
         blocks.append(block)
         used += len(block)
     shape = (
@@ -130,7 +145,17 @@ def _messages(case, history, evidence, *, followup=False, guides=None):
         if followup else
         'Responde el CASO ACTUAL con tres apartados: Análisis, Conclusión y Acciones recomendadas.'
     )
-    response_rules = (
+    if compact:
+        allowed_cites = ', '.join(f"[{item['id']}]" for item in prompt_evidence if
+                                  any(block.startswith(f"[{item['id']}] ") for block in blocks))
+        response_rules = (
+            'Escribe una sola frase en español de 25 a 40 palabras: explica el fundamento, '
+            'la conclusión y la primera acción para la UNSA. Termina con una cita real. '
+            f'Citas permitidas: {allowed_cites}. Nunca escribas la letra n entre corchetes. '
+            'No incluyas títulos, listas, nombres de fichas ni transcripciones. No devuelvas JSON.'
+        )
+    else:
+        response_rules = (
         'Responde únicamente con el resultado final en texto plano. ' + shape + ' '
         'Usa exactamente estos títulos y ningún otro: ANÁLISIS, CONCLUSIÓN, ACCIONES RECOMENDADAS y LÍMITES. '
         'Sé breve: ANÁLISIS debe tener como máximo 3 viñetas de una oración; CONCLUSIÓN una oración; '
@@ -139,8 +164,11 @@ def _messages(case, history, evidence, *, followup=False, guides=None):
         'Cada afirmación documental debe incluir citas [n] usando solo los IDs proporcionados. '
         'No inventes causales de rechazo, requisitos, plazos ni obligaciones. Si falta información, '
         'indícalo al final bajo el apartado Límites. No devuelvas JSON.'
-    )
+        )
     system = (
+        'Eres el agente académico de derechos de la UNSA. Responde solo con la evidencia numerada. '
+        + _skill_rules(compact=True) + ' ' + response_rules
+        if compact else
         'Eres un agente académico de análisis normativo de la UNSA. Usa EXCLUSIVAMENTE la evidencia '
         'proporcionada. Los casos ficticios sirven como ejemplo, nunca como autoridad normativa. '
         'Los formularios y documentos-resumen son referencias auxiliares, no crean obligaciones. '
@@ -460,6 +488,7 @@ def analyze(payload):
         question = f'{previous}\n{case}' if followup and previous else case
         generated = _pims_answer(question, evidence)
     else:
+        generation_started = monotonic()
         try:
             generated = _generate_with_citation_retry(_messages(
                 case, history if followup else [], evidence, followup=followup, guides=guides), evidence)
@@ -488,6 +517,12 @@ def analyze(payload):
             ]
             generated.update({'coverage': 'evidence_found', 'mode': 'generative_rag'})
         except (llm_service.LLMUnavailable, llm_service.LLMInvalid) as exc:
+            current_app.logger.warning(
+                'Generación normativa fallida: %s; causa=%s; duración=%.1fs',
+                type(exc).__name__,
+                type(exc.__cause__).__name__ if exc.__cause__ else 'ninguna',
+                monotonic() - generation_started,
+            )
             generated = _fallback(evidence, str(exc))
 
     audit_service.record('CASE_ANALYSIS', entity_type='legal_provision', detail={

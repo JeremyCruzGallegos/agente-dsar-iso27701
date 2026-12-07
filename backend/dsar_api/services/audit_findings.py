@@ -8,13 +8,57 @@ from .legal_search import _plain
 from .pims_import import PREFIX
 
 
+YEAR = r'(?<![\w-])20\d\d\b'
+ORIGIN_PHRASE = re.compile(
+    r'(?:\b(?:hallazgos?|no conformidad(?:es)?|auditoria)\s+de'
+    r'|\b(?:detectad[oa]s?|originad[oa]s?|identificad[oa]s?|nuev[oa]s?)\s+(?:en|durante|de))'
+    r'\s+(?:el (?:ano )?)?$')
+CUT_PHRASE = re.compile(
+    r'(?:\b(?:subsan\w*|cerr\w*|correg\w*|pendientes?|abiert[oa]s?)\s+(?:en|durante)'
+    r'|\b(?:cierre|corte)\s+de)\s+(?:el (?:ano )?)?$')
+
+
+def _year_filters(q, *, progress, pending, closed):
+    origins, cuts, contextual = set(), set(), set()
+    years = set()
+    for match in re.finditer(YEAR, q):
+        year = match.group()
+        years.add(year)
+        before = q[:match.start()]
+        if ORIGIN_PHRASE.search(before):
+            origins.add(year)
+        elif CUT_PHRASE.search(before):
+            cuts.add(year)
+        elif re.search(r'\b(?:en|durante)\s+(?:el ano )?$', before):
+            contextual.add(year)
+    if not years:
+        return None, None
+    if len(years) == 1:
+        year, = years
+        if progress or pending:
+            return None, year
+        if origins and closed and not cuts and not contextual:
+            return year, None
+        return (year if origins or not (cuts or closed) else None), year
+    # Un marco temporal inicial («En 2025, ...») fija el corte si la cohorte es explícita.
+    if origins and not cuts:
+        cuts = contextual
+    if len(origins) == len(cuts) == 1 and origins | cuts == years:
+        return next(iter(origins)), next(iter(cuts))
+    raise ValueError('Aclara el año de origen de los hallazgos y el año de cierre o corte que deseas consultar.')
+
+
 def answer(question, *, use_model=True):
     q = _plain(question)
-    years = re.findall(r'\b20\d\d\b', q)
     progress = 'avance' in q or 'progreso' in q
     pending = any(w in q for w in ('pendient','abiert','en proceso'))
-    closed = any(w in q for w in ('subsan','cerrad','cierre verificado','corregid'))
-    origin = years[0] if years and not (progress or pending) and (not closed or len(years)>1) else None
+    closed = any(w in q for w in ('subsan','cerr','cierre verificado','corregid'))
+    try:
+        origin, requested_cut = _year_filters(q, progress=progress, pending=pending, closed=closed)
+    except ValueError as exc:
+        return dict(answer=str(exc), scope='registros', evidence=[], citations=[],
+                    coverage='insufficient_evidence', mode='audit_records', model=None,
+                    limitations=[], case_guides=[], notice='')
 
     evidence, ids = [], {}
 
@@ -36,13 +80,13 @@ def answer(question, *, use_model=True):
             snapshots.setdefault(code[-4:], {})[row.provision_code] = row
         elif code.startswith('AUD-EV-'):
             proofs[(code,row.heading)] = row
-    cut = years[-1] if years else max(snapshots,default='')
+    cut = requested_cut or max(snapshots,default='')
     first_seen = {}
     for year in sorted(snapshots):
         for code in snapshots[year]:
             first_seen.setdefault(code, year)
     lines, explanations = [], {}
-    for year in sorted(snapshots) if progress and not years else [cut]:
+    for year in sorted(snapshots) if progress and not requested_cut else [cut]:
         if year not in snapshots:
             lines.append(f'Sin registro de auditoría para {year}.')
             continue

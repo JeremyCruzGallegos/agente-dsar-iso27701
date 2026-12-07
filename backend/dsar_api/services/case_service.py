@@ -10,7 +10,8 @@ from flask import current_app
 from ..errors import ApiError, ValidationError
 from . import audit_service, llm_service
 from .case_guide_service import buscar_casos_guia
-from .legal_search import comparison_codes, SearchUnavailable, buscar_normativa as buscar_pii_vectorial, validar_consulta
+from .legal_search import (comparison_codes, explicit_document_scope, SearchUnavailable,
+                           buscar_normativa as buscar_pii_vectorial, validar_consulta)
 from .validators import require_json
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -407,13 +408,23 @@ def analyze(payload):
     except ValueError as exc:
         raise ValidationError(str(exc).replace('query', 'case')) from exc
     scope = payload.get('scope', 'normativa')
-    if scope in ('pims','registros','auditoria') and re.search(
-            r'hallazgo|no conformidad|auditoria|accion.*correctiva|hallazgos? cerrado', _plain(case)):
+    plain = _plain(case)
+    audit_topic = re.search(r'hallazgo|no conformidad|auditoria|acci(?:on|ones).*correctiva', plain)
+    document_scope = None
+    if scope == 'auditoria' or (scope in ('pims', 'registros') and audit_topic):
+        document_scope = explicit_document_scope(case, scope)
+    record_request = re.search(
+        r'\b(?:cuant[oa]s|conteo|cantidad|numero|total|cruce|cruza\w*)\s+(?:de\s+)?'
+        r'(?:las?\s+|los?\s+)?(?:hallazgos?|no conformidad|acciones correctivas|cierres?)'
+        r'|\b(?:cuant[oa]s|cuales)\b.*\b(?:subsan\w*|cerr\w*|siguen pendientes)', plain)
+    if scope in ('pims', 'registros', 'auditoria') and audit_topic and (record_request or not document_scope):
         from .audit_findings import answer
         result = answer(case)
         audit_service.record('CASE_ANALYSIS', entity_type='legal_provision', detail={'mode':result['mode']})
         return result
-    if scope == 'auditoria':
+    if document_scope:
+        scope = document_scope
+    elif scope == 'auditoria':
         scope = 'registros'
     if scope not in ('normativa', 'pims', 'registros'):
         raise ValidationError('Selecciona normativa, pims o registros.')

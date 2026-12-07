@@ -86,6 +86,22 @@ def comparison_codes(question):
     return []
 
 
+def _document_tokens(query):
+    return set(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)*', _plain(query)))
+
+
+def explicit_document_scope(query, scope):
+    candidates = [PREFIX + token.upper() for token in _document_tokens(query)]
+    kinds = {kind: key for key, kind in SCOPES.items()}
+    rows = LegalSource.query.with_entities(LegalSource.notes).filter(
+        LegalSource.status == 'active', LegalSource.code.in_(candidates))
+    if scope == 'auditoria':
+        rows = rows.filter(LegalSource.code.startswith(PREFIX + 'AUD-'))
+    else:
+        rows = rows.filter(LegalSource.notes == SCOPES[scope])
+    return next((kinds[note] for note, in rows if note in kinds), None)
+
+
 def buscar_normativa(query_text, k=5, *, user_id=None, scope="normativa", complete_comparison=False):
     """Devuelve disposiciones verificadas y vigentes ordenadas por coincidencia."""
     del user_id  # El corpus normativo no contiene datos personales de titulares.
@@ -108,12 +124,21 @@ def buscar_normativa(query_text, k=5, *, user_id=None, scope="normativa", comple
                 and row.origin.file.endswith('.xlsx')]
         if complete_comparison:
             k = len(rows)
+    topic_terms = set()
     if scope in SCOPES:
         codes = {row.source.code[len(PREFIX):].lower() for row in rows}
-        requested = codes.intersection(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)*', _plain(query)))
+        requested = codes.intersection(_document_tokens(query))
         if requested:
             rows = [row for row in rows if row.source.code[len(PREFIX):].lower() in requested]
+            _, separator, topic = _plain(query).partition(' sobre ')
+            if separator:
+                topic_terms = _tokens(topic)
+                if 'acciones' in topic_terms:
+                    topic_terms.add('accion')
     ranked = [(row, _score(tokens, row)) for row in rows]
+    if topic_terms:
+        ranked = [(row, score + 4 * len(topic_terms & _tokens(row.heading + ' ' + row.content))
+                   if row.provision_code != 'ficha' else score) for row, score in ranked]
     if scope in SCOPES and re.search(r'clausul|control(?:es)? (?:cita|menciona)|referencia', _plain(query)):
         ranked = [(row, score + (8 if score and row.provision_code == 'ficha' else 0))
                   for row, score in ranked]

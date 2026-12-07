@@ -111,7 +111,7 @@ def test_compact_prompt_keeps_multiple_citable_passages(app):
     ]
     with app.app_context():
         messages = _messages('¿Qué hacer ante la solicitud?', [], evidence)
-    assert '25 a 40 palabras' in messages[0]['content']
+    assert '20 a 30 palabras' in messages[0]['content']
     assert 'Citas permitidas: [1], [2]' in messages[0]['content']
     assert '[1] Política UNSA / Acceso:' in messages[-1]['content']
     assert '[2] Norma aplicable / Respuesta:' in messages[-1]['content']

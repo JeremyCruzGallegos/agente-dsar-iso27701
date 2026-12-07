@@ -65,7 +65,7 @@ def generate(messages: list[dict]):
         'keep_alive': '30m',
         'options': {
             'temperature': 0,
-            'num_ctx': 4096,
+            'num_ctx': 2048 if current_app.config['LLM_MAX_OUTPUT_TOKENS'] <= 120 else 4096,
             'num_predict': current_app.config['LLM_MAX_OUTPUT_TOKENS'],
         },
     }

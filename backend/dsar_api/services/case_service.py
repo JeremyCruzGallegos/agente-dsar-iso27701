@@ -149,7 +149,7 @@ def _messages(case, history, evidence, *, followup=False, guides=None):
         allowed_cites = ', '.join(f"[{item['id']}]" for item in prompt_evidence if
                                   any(block.startswith(f"[{item['id']}] ") for block in blocks))
         response_rules = (
-            'Escribe una sola frase en español de 25 a 40 palabras: explica el fundamento, '
+            'Escribe una sola frase en español de 20 a 30 palabras: explica el fundamento, '
             'la conclusión y la primera acción para la UNSA. Termina con una cita real. '
             f'Citas permitidas: {allowed_cites}. Nunca escribas la letra n entre corchetes. '
             'No incluyas títulos, listas, nombres de fichas ni transcripciones. No devuelvas JSON.'

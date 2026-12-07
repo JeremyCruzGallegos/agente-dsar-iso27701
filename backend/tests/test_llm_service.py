@@ -21,6 +21,17 @@ def test_plain_ollama_response_extracts_citations(app):
     assert payload['keep_alive'] == '30m'
 
 
+def test_compact_ollama_request_uses_smaller_context(app):
+    app.config['OLLAMA_MODEL'] = 'modelo-prueba'
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 60
+    raw = {'model': 'modelo-prueba', 'message': {'content': 'Acceso aplicable [1].'}}
+    with app.app_context(), patch.object(llm_service, '_request', return_value=raw) as request:
+        llm_service.generate([{'role': 'user', 'content': 'caso'}])
+    payload = request.call_args.args[1]
+    assert payload['options']['num_predict'] == 60
+    assert payload['options']['num_ctx'] == 2048
+
+
 def test_empty_response_is_rejected(app):
     app.config['OLLAMA_MODEL'] = 'modelo-prueba'
     raw = {'message': {'content': '   '}}

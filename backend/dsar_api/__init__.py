@@ -40,8 +40,8 @@ def create_app(config_name: str | None = None) -> Flask:
         raise RuntimeError("LLM_EVIDENCE_LIMIT debe estar entre 1 y 12.")
     if not 0 <= app.config["LLM_GUIDE_LIMIT"] <= 5:
         raise RuntimeError("LLM_GUIDE_LIMIT debe estar entre 0 y 5.")
-    if not 100 <= app.config["LLM_MAX_OUTPUT_TOKENS"] <= 1200:
-        raise RuntimeError("LLM_MAX_OUTPUT_TOKENS debe estar entre 100 y 1200.")
+    if not 40 <= app.config["LLM_MAX_OUTPUT_TOKENS"] <= 1200:
+        raise RuntimeError("LLM_MAX_OUTPUT_TOKENS debe estar entre 40 y 1200.")
 
     # Carpeta para la BD SQLite local (ignorada por git).
     (Path(__file__).resolve().parent.parent / "instance").mkdir(exist_ok=True)

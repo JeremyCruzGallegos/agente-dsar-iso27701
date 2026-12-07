@@ -68,10 +68,10 @@ Para probar también la vía generativa local, instala Ollama, ejecuta `ollama p
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest backend\tests -q
-node --test frontend\tests\agent.dom.test.cjs
+npm test
 ```
 
-Node.js es necesario solo para la prueba del navegador. Si una prueba del portal DPO falla por conexión local, ejecuta la prueba del chat por separado; no uses ese fallo como prueba de que el análisis DSAR dejó de funcionar.
+Node.js es necesario solo para las pruebas del navegador. `npm test` usa el Python de `.venv` para levantar el backend de ensayo y no altera la base local del equipo.
 
 Al recibir cambios nuevos del equipo: `git pull origin main`, reconstruye `backend` con el perfil rápido y repite el paso 3 si se agregaron documentos o guías. Los cambios de Git **no copian** automáticamente las tablas de PostgreSQL ni `backend/.env`.
 

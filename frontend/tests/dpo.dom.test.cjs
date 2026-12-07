@@ -6,6 +6,10 @@ const { spawn } = require('node:child_process');
 const { webcrypto } = require('node:crypto');
 const { JSDOM } = require(process.env.DSAR_JSDOM_MODULE || 'jsdom');
 const root = path.resolve(__dirname, '../..');
+const localPython = process.platform === 'win32'
+    ? path.join(root, '.venv', 'Scripts', 'python.exe')
+    : path.join(root, '.venv', 'bin', 'python');
+const python = process.env.PYTHON || (fs.existsSync(localPython) ? localPython : 'python');
 const port = 5137, base = `http://127.0.0.1:${port}`;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(check) {
@@ -30,7 +34,7 @@ async function dom(file, source) {
 }
 
 test('portal y DPO usan Flask real: ticket, estados, datos, retención, PDF y sesión', async () => {
-    const server = spawn(process.env.PYTHON || 'python', ['-c',
+    const server = spawn(python, ['-c',
         `import sys;sys.path.insert(0,'backend');from dsar_api import create_app;app=create_app('testing');app.test_cli_runner().invoke(args=['seed-demo']);app.run(port=${port},use_reloader=False)`],
         { cwd: root, stdio: 'ignore' });
     let portal, panel;

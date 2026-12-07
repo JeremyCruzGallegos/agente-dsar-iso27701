@@ -8,3 +8,8 @@ backend/instance
 models_local
 ai_engine/data
 .pytest_cache
+docs/temporal/iso_iec_27701_2025_standard.md
+docs/Temporal/iso_iec_27701_2025_standard.md
+backend-run.*.log
+*.db
+*.sqlite3

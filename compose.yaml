@@ -7,6 +7,8 @@ services:
     environment:
       APP_ENV: production
       DATABASE_URL: postgresql+psycopg://dsar:dsar_local@postgres:5432/dsar_agent
+      DB_SCHEMA: public
+      OLLAMA_BASE_URL: ${DSAR_DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
       N8N_WEBHOOK_URL: http://n8n:5678/webhook/dsar-request
     depends_on:
       postgres:

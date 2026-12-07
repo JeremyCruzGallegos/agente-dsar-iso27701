@@ -13,7 +13,7 @@ from .extensions import cors, db
 def create_app(config_name: str | None = None) -> Flask:
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
     # La configuración lee el entorno al importar: cargar .env antes.
-    from .config import ProductionConfig, get_config, environment_overrides
+    from .config import ProductionConfig, get_config, environment_overrides, schema_engine_options
 
     # Directorio real: funciona también en Windows y en ZIP sin symlinks.
     static_dir = Path(__file__).resolve().parents[2] / 'frontend'
@@ -25,6 +25,9 @@ def create_app(config_name: str | None = None) -> Flask:
     app.config.from_object(config)
     if not app.config.get("TESTING"):
         app.config.update(environment_overrides())
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = schema_engine_options(
+        app.config["SQLALCHEMY_DATABASE_URI"], app.config["DB_SCHEMA"]
+    )
     if app.config["DSAR_INTAKE_MODE"] not in ("direct", "n8n"):
         raise RuntimeError("DSAR_INTAKE_MODE debe ser direct o n8n.")
     if not 1 <= app.config["N8N_TIMEOUT_SECONDS"] <= 30:
@@ -47,7 +50,7 @@ def create_app(config_name: str | None = None) -> Flask:
     cors.init_app(
         app,
         resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}},
-        allow_headers=["Content-Type", "X-API-Key", "Idempotency-Key"],
+        allow_headers=["Content-Type", "X-API-Key", "Authorization", "Idempotency-Key"],
     )
 
     from . import models  # noqa: F401  (registra tablas en el metadata)

@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import subprocess
+from pims_postgres import environment,schema
+env=environment();own=schema(env)
+# Read-only assertions; never grant privileges, create users, or change passwords.
+query="""SELECT (NOT rolsuper AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication AND NOT rolbypassrls)::int
+FROM pg_roles WHERE rolname=current_user;
+SELECT count(*) FROM pg_namespace WHERE nspname<>current_schema()
+AND nspname NOT LIKE 'pg_%' AND has_schema_privilege(current_user,oid,'CREATE');
+SELECT (has_schema_privilege(current_user,current_schema(),'USAGE') AND has_schema_privilege(current_user,current_schema(),'CREATE'))::int;
+"""
+result=subprocess.check_output(['psql','--no-psqlrc','-At','--set=ON_ERROR_STOP=on','-c',query],env=env,text=True).splitlines()
+if result!=['1','0','1']:raise SystemExit('Falló aislamiento PostgreSQL del rol existente')
+print('PostgreSQL: rol limitado y CREATE exclusivo sobre',own)

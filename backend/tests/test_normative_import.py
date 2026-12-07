@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from scripts.import_normative_markdown import extract
+from scripts.import_normative_markdown import extract, import_all
 
 
 def test_extracts_articles_and_discards_table_of_contents(tmp_path):
@@ -49,3 +49,11 @@ El reglamento desarrolla el objeto y alcance del tratamiento regulado.
     assert rows[0]["provision_code"] == "Artículo 1"
     assert rows[1]["provision_code"].startswith("Artículo 1 [")
     assert len({row["provision_code"] for row in rows}) == 2
+
+
+def test_can_select_only_the_verified_unsa_policy():
+    rows = import_all(only={"pol_tica_de_protecci_n_de_datos_personales_unsa.md"})
+    assert len(rows) == 1
+    assert rows[0][1]["code"] == "UNSA-POL-PRIVACIDAD"
+    assert rows[0][3] == "OK"
+    assert any(item["verified"] for item in rows[0][2])

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -15,6 +16,7 @@ class BaseConfig:
     ENV_NAME = "base"
     SQLALCHEMY_DATABASE_URI = f"sqlite:///{BASE_DIR / 'instance' / 'dsar.db'}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    DB_SCHEMA = ""
     SERVICE_API_KEY = ""
     DPO_API_KEY = ""
     AUDIT_HASH_KEY = ""
@@ -61,7 +63,7 @@ class ProductionConfig(BaseConfig):
     def validate(cls) -> None:
         missing = [
             name
-            for name in ("SERVICE_API_KEY", "DPO_API_KEY", "AUDIT_HASH_KEY", "DATABASE_URL")
+            for name in ("SERVICE_API_KEY", "DPO_API_KEY", "AUDIT_HASH_KEY", "DATABASE_URL", "DB_SCHEMA")
             if not os.getenv(name)
         ]
         if missing:
@@ -88,7 +90,7 @@ def get_config(name: str | None = None):
 def environment_overrides():
     """Leer por factory: evita usar claves antiguas después de cargar otro .env."""
     values = {name: os.environ[name] for name in (
-        "DATABASE_URL", "SERVICE_API_KEY", "DPO_API_KEY", "AUDIT_HASH_KEY",
+        "DATABASE_URL", "DB_SCHEMA", "SERVICE_API_KEY", "DPO_API_KEY", "AUDIT_HASH_KEY",
         "DSAR_INTAKE_MODE", "N8N_WEBHOOK_URL", "N8N_WEBHOOK_TOKEN",
         "OLLAMA_BASE_URL", "OLLAMA_MODEL",
     ) if name in os.environ}
@@ -106,3 +108,14 @@ def environment_overrides():
             "1", "true", "yes", "si"
         )
     return values
+
+
+def schema_engine_options(database_url: str, schema: str) -> dict:
+    """Fija el search_path sin permitir que PostgreSQL vuelva a public."""
+    if not schema:
+        return {}
+    if not re.fullmatch(r"[a-z_][a-z0-9_]*", schema):
+        raise RuntimeError("DB_SCHEMA debe ser un identificador PostgreSQL simple en minúsculas.")
+    if not database_url.startswith(("postgresql://", "postgresql+psycopg://")):
+        raise RuntimeError("DB_SCHEMA requiere PostgreSQL.")
+    return {"connect_args": {"options": f"-csearch_path={schema}"}}

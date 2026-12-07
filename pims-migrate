@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Inicializa el esquema DSAR y carga el corpus académico versionado.
+
+Se ejecuta como job controlado del agente, nunca en el arranque del contenedor.
+"""
+import subprocess
+import sys
+
+from pims_postgres import environment, schema
+
+
+def main() -> None:
+    env = environment()
+    schema(env)  # Rechaza esquemas ajenos y comprueba el search_path real.
+    for command in (
+        [sys.executable, "-m", "flask", "--app", "app", "init-db"],
+        [sys.executable, "-m", "flask", "--app", "app", "import-pims"],
+        [sys.executable, "scripts/seed_unsa_case_guides.py"],
+        [sys.executable, "scripts/import_normative_markdown.py", "--apply", "--only",
+         "pol_tica_de_protecci_n_de_datos_personales_unsa.md"],
+    ):
+        subprocess.run(command, check=True, env=env)
+
+
+if __name__ == "__main__":
+    main()

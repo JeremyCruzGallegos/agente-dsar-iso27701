@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""DSAR importer for owned documents. Metadata is supplied by the owning team.
+For a document /data/docs/a.pdf upload /data/docs/a.pdf.metadata.json with source
+metadata and verified=true only after the team's review. No invented authority.
+"""
+import csv
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+def extract(file):
+    suffix=file.suffix.lower()
+    if file.stat().st_size>96*1024*1024: raise ValueError('Importación documental: máximo 96 MiB por archivo')
+    if suffix=='.pdf':
+        from pypdf import PdfReader
+        sections=[(f'pagina-{i}',page.extract_text() or '') for i,page in enumerate(PdfReader(file).pages,1)]
+    elif suffix=='.docx':
+        from docx import Document
+        doc=Document(file)
+        sections=[(f'parrafo-{i}',p.text) for i,p in enumerate(doc.paragraphs,1)]
+        sections += [(f'tabla-{i}', '\n'.join(' | '.join(c.text for c in r.cells) for r in table.rows)) for i,table in enumerate(doc.tables,1)]
+    elif suffix=='.csv':
+        with file.open(encoding='utf-8-sig',newline='') as stream:
+            sections=[(f'fila-{i}',json.dumps(row,ensure_ascii=False)) for i,row in enumerate(csv.DictReader(stream),1)]
+    elif suffix=='.json':
+        payload=json.loads(file.read_text(encoding='utf-8'))
+        rows=payload if isinstance(payload,list) else [payload]
+        sections=[(f'registro-{i}',json.dumps(row,ensure_ascii=False)) for i,row in enumerate(rows,1)]
+    elif suffix in ('.txt','.md'):
+        sections=[('texto',file.read_text(encoding='utf-8'))]
+    else: raise ValueError('Formato documental no admitido; para respaldos usar restore, para embeddings persistir en /data y usar el importador de su aplicación')
+    result=[]
+    for locator,content in sections:
+        for offset in range(0,len(content),40000):
+            text=content[offset:offset+40000].strip()
+            if text:result.append((locator+'-'+str(offset//40000+1),text))
+            if len(result)>10000: raise ValueError('Máximo 10000 apartados por importación')
+    if not result: raise ValueError('Documento sin texto extraíble; aplicar OCR antes de importar')
+    return result
+
+def main():
+    file=Path(sys.argv[1]).resolve()
+    data_dir=Path('/data').resolve()
+    if not file.is_relative_to(data_dir) or not file.is_file():raise ValueError('Documento fuera de /data')
+    metadata_file=Path(str(file)+'.metadata.json').resolve()
+    if not metadata_file.is_relative_to(data_dir) or metadata_file.stat().st_size>65536:
+        raise ValueError('Ficha documental fuera de /data o demasiado grande')
+    metadata=json.loads(metadata_file.read_text(encoding='utf-8'))
+    source=metadata['source']
+    if type(metadata.get('verified',False)) is not bool:raise ValueError('verified debe ser booleano explícito')
+    sections=extract(file)
+    from app import app
+    from dsar_api.extensions import db
+    from dsar_api.models import LegalSource,LegalProvision
+    from dsar_api.services.knowledge_service import SOURCE_TYPES,STATUSES,_text,_date
+    with app.app_context():
+        if source.get('source_type') not in SOURCE_TYPES or source.get('status','draft') not in STATUSES:
+            raise ValueError('Metadatos de fuente inválidos')
+        values={k:_text(source,k,n) for k,n in [('code',80),('title',300),('issuing_body',200)]}
+        values.update(source_type=source['source_type'],status=source.get('status','draft'))
+        for key in ('publication_date','effective_from','effective_to'):values[key]=_date(source,key)
+        values['official_url']=_text(source,'official_url',1000,False)
+        values['jurisdiction']=_text(source,'jurisdiction',100,False) or 'Perú'
+        digest=hashlib.sha256(file.read_bytes()).hexdigest()
+        marker='pims-import:'+str(file)
+        record=LegalSource.query.filter_by(code=values['code']).first()
+        if record and not (record.notes or '').startswith(marker+'\n'):
+            raise ValueError('Código ya usado por otra fuente; elegir otro código sin sobrescribirla')
+        if not record:record=LegalSource(**values);db.session.add(record)
+        else:
+            for key,value in values.items():setattr(record,key,value)
+        record.notes=marker+'\nsha256:'+digest
+        db.session.flush()
+        for i,(locator,text) in enumerate(sections):
+            code='import-'+locator
+            provision=LegalProvision.query.filter_by(source_id=record.id,provision_code=code).first()
+            if not provision:provision=LegalProvision(source=record,provision_code=code);db.session.add(provision)
+            provision.content=text;provision.heading=locator;provision.sort_order=i
+            provision.verified=metadata.get('verified',False)
+        # Old sections are retained for history; removed sections stop entering retrieval.
+        active={'import-'+locator for locator,_ in sections}
+        for provision in record.provisions:
+            if provision.provision_code.startswith('import-') and provision.provision_code not in active:provision.verified=False
+        db.session.commit()
+        print(json.dumps({'source_id':record.id,'sections':len(sections),'sha256':digest,'status':record.status,'verified':metadata.get('verified',False)}))
+if __name__=='__main__':main()

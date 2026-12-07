@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Restaura un dump personalizado dentro del esquema propio ya existente."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from pims_postgres import environment,schema
+p=Path(sys.argv[1]).resolve()
+if not p.is_relative_to(Path('/data').resolve()) or not p.is_file():raise SystemExit('Respaldo inválido')
+if p.suffix.lower()!='.dump':raise SystemExit('Se requiere un respaldo PostgreSQL personalizado .dump')
+env=environment();own=schema(env)
+listing=subprocess.check_output(['pg_restore','--list',str(p)],env=env,text=True)
+lines=[]
+for line in listing.splitlines():
+    if ';' in line and ' SCHEMA - ' in line:
+        if own not in line:raise SystemExit('El respaldo contiene otro esquema')
+        continue  # El rol limitado no debe crear ni borrar el esquema asignado.
+    lines.append(line)
+with tempfile.TemporaryDirectory(prefix='pims-restore-',dir='/data') as directory:
+    toc=Path(directory)/'toc.list'
+    toc.write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    command=['pg_restore','--no-owner','--no-privileges','--exit-on-error',
+             '--single-transaction','--clean','--if-exists','--schema',own,
+             '--use-list',str(toc),'--dbname',env['PGDATABASE'],str(p)]
+    subprocess.run(command,env=env,check=True)

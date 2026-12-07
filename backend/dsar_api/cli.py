@@ -2,6 +2,8 @@
 from datetime import date, timedelta
 
 import click
+from flask import current_app
+from sqlalchemy import text
 
 from .extensions import db
 from .models import DataSubject, RetentionPolicy
@@ -11,6 +13,14 @@ def register_cli(app) -> None:
     @app.cli.command("init-db")
     def init_db():
         """Crea las tablas y las políticas de retención por defecto."""
+        schema = current_app.config["DB_SCHEMA"]
+        if schema:
+            actual = db.session.execute(text("SELECT current_schema()")).scalar()
+            if actual != schema:
+                raise click.ClickException(
+                    f"Esquema activo {actual!r}; se esperaba {schema!r}. "
+                    "El administrador debe crear el esquema y conceder permisos antes de inicializar."
+                )
         db.create_all()
         defaults = [
             ("datos_contacto", 365, "Consentimiento del titular", True),

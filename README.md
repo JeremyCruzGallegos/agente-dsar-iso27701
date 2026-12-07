@@ -9,6 +9,10 @@ El agente consulta PostgreSQL. En el ejercicio PIMS de matrícula, Ollama selecc
 
 [Instalación completa para cada integrante del equipo](docs/INSTALACION_EQUIPO.md)
 
+[Preparación del agente para la integración PIMS en Contabo](docs/INTEGRACION_PIMS_VPS.md) · [Ficha de integración DSAR](docs/FICHA_INTEGRACION_DSAR.md)
+
+[Adaptación y pruebas del kit de despliegue DSAR](docs/KIT_DESPLIEGUE_DSAR.md)
+
 ISO/IEC 27001 no es una ley. Las leyes peruanas, reglamentos, normas institucionales UNSA y
 cláusulas ISO autorizadas se registran como fuentes distintas, conservando entidad emisora,
 vigencia, URL oficial y unidad normativa.

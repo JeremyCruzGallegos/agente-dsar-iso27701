@@ -10,6 +10,8 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPORAL = ROOT / "docs" / "temporal"
+if not TEMPORAL.exists():
+    TEMPORAL = ROOT / "docs" / "Temporal"  # Docker Desktop conserva esta grafía en Windows.
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT)]
 
 
@@ -169,9 +171,11 @@ def extract(path: Path, config: dict):
     return result
 
 
-def import_all(*, apply=False):
+def import_all(*, apply=False, only=None):
     prepared = []
     for filename, config in SOURCES.items():
+        if only is not None and filename not in only:
+            continue
         path = TEMPORAL / filename
         if not path.exists():
             prepared.append((filename, config, [], "AUSENTE"))
@@ -200,9 +204,16 @@ def import_all(*, apply=False):
                         setattr(source, name, config[name])
                 source.status = "active"
                 db.session.flush()
-                LegalProvision.query.filter_by(source_id=source.id).delete()
+                previous = {row.provision_code: row for row in source.provisions}
                 for item in provisions:
-                    db.session.add(LegalProvision(source_id=source.id, **item))
+                    row = previous.pop(item["provision_code"], None)
+                    if row is None:
+                        row = LegalProvision(source=source, provision_code=item["provision_code"])
+                        db.session.add(row)
+                    for name, value in item.items():
+                        setattr(row, name, value)
+                for retired in previous.values():
+                    retired.verified = False
             db.session.commit()
         except Exception:
             db.session.rollback()
@@ -213,8 +224,10 @@ def import_all(*, apply=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Escribe en la base; sin esto solo simula")
+    parser.add_argument("--only", action="append", choices=SOURCES,
+                        help="Importar únicamente esta fuente; puede repetirse")
     args = parser.parse_args()
-    rows = import_all(apply=args.apply)
+    rows = import_all(apply=args.apply, only=set(args.only) if args.only else None)
     for filename, config, provisions, state in rows:
         verified = sum(item["verified"] for item in provisions)
         print(f"{state:7} {filename}: {len(provisions)} disposiciones, {verified} verificadas")

@@ -17,6 +17,15 @@ def _match(candidate: str, expected: str) -> bool:
 
 def authenticate() -> str:
     key = request.headers.get("X-API-Key", "")
+    authorization = request.headers.get("Authorization", "")
+    # El orquestador puede usar Bearer; el panel local conserva X-API-Key.
+    if authorization:
+        scheme, separator, bearer = authorization.partition(" ")
+        if key or not separator or scheme.lower() != "bearer" or not bearer or bearer.strip() != bearer or " " in bearer:
+            raise UnauthorizedError("Credencial de servicio inválida.", code="invalid_api_key")
+        if _match(bearer, current_app.config["SERVICE_API_KEY"]):
+            return "service"
+        raise UnauthorizedError("Credencial de servicio inválida.", code="invalid_api_key")
     if _match(key, current_app.config["DPO_API_KEY"]):
         return "dpo"
     if _match(key, current_app.config["SERVICE_API_KEY"]):

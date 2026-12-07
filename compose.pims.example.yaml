@@ -1,0 +1,24 @@
+# Ejemplo para el administrador del PIMS. No usar con el Compose local.
+# DSAR_ENV_FILE apunta a un archivo de secretos gestionado fuera del repositorio.
+services:
+  dsar:
+    build: .
+    env_file:
+      - ${DSAR_ENV_FILE:?Definir ruta privada de secretos DSAR}
+    environment:
+      APP_ENV: production
+      DB_SCHEMA: dsar
+      OLLAMA_BASE_URL: http://ollama-dsar:11434
+      OLLAMA_MODEL: qwen2.5:1.5b
+    expose:
+      - "5000"
+    networks:
+      - pims_backend
+      - pims-dsar-inferencia
+    restart: unless-stopped
+
+networks:
+  pims_backend:
+    external: true
+  pims-dsar-inferencia:
+    external: true

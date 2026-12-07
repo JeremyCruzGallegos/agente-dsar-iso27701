@@ -11,6 +11,7 @@ from flask import current_app
 from ..errors import ApiError, ValidationError
 from . import audit_service, llm_service
 from .case_guide_service import buscar_casos_guia
+from .record_analysis import guided_answer
 from .legal_search import (comparison_codes, explicit_document_scope, SearchUnavailable,
                            buscar_normativa as buscar_pii_vectorial, validar_consulta)
 from .validators import require_json
@@ -408,6 +409,25 @@ def _pims_answer(question, evidence):
         eligible_rows = {owners[label][0] for label in eligible}
         row = next(item for item in evidence if item['id'] in eligible_rows)
         fallback_text = row['excerpt']
+    if current_app.config['LLM_MAX_OUTPUT_TOKENS'] <= 120 and passages:
+        # El servidor de inferencia compartido puede tardar más que el orquestador.
+        # Seleccionar pasajes ya recuperados conserva la procedencia sin esperar a Ollama.
+        choices = eligible if len(requested_states) == 1 else set(passages)
+        if choices:
+            terms = set(re.findall(r'[a-z0-9]{3,}', plain))
+            selected = sorted(choices, key=lambda key: (
+                -len(terms & set(re.findall(r'[a-z0-9]{3,}', _plain(passages[key])))),
+                list(passages).index(key)))[:2]
+            citations = list(dict.fromkeys(owners[key][0] for key in selected))
+            return {'answer': '\n\n'.join(
+                f"{owners[key][1]} [{owners[key][0]}]" for key in selected),
+                'mode': 'record_selection', 'coverage': 'evidence_found',
+                'confidence': 'documental', 'model': None, 'citations': citations,
+                'limitations': ['Pasajes seleccionados desde los registros; verifica el documento completo.']}
+        result = _fallback(evidence, 'No se encontró un pasaje con el estado de identidad solicitado.')
+        result.update(answer=f"Coincidencia documental para revisión [{row['id']}]\n{fallback_text}",
+                      citations=[row['id']])
+        return result
     try:
         selected, model = llm_service.select_passages(question, passages) if passages else ([], None)
     except (llm_service.LLMInvalid, llm_service.LLMUnavailable) as exc:
@@ -455,9 +475,11 @@ def analyze(payload):
         r'\b(?:cuant[oa]s|conteo|cantidad|numero|total|cruce|cruza\w*)\s+(?:de\s+)?'
         r'(?:las?\s+|los?\s+)?(?:hallazgos?|no conformidad|acciones correctivas|cierres?)'
         r'|\b(?:cuant[oa]s|cuales)\b.*\b(?:subsan\w*|cerr\w*|siguen pendientes)', plain)
-    if scope in ('pims', 'registros', 'auditoria') and audit_topic and (record_request or not document_scope):
+    audit_hypothetical = re.search(r'que pasaria|que sucede|consecuencias?|si .*no (?:fueran |son |se )?(?:levantad|subsanad|corregid|cerrad)', plain)
+    if scope in ('pims', 'registros', 'auditoria') and audit_topic and (
+            record_request or audit_hypothetical or not document_scope):
         from .audit_findings import answer
-        result = answer(case)
+        result = answer(case, use_model=current_app.config['LLM_MAX_OUTPUT_TOKENS'] > 120)
         audit_service.record('CASE_ANALYSIS', entity_type='legal_provision', detail={'mode':result['mode']})
         return result
     if document_scope:
@@ -479,6 +501,9 @@ def analyze(payload):
         raise ApiError('No se pudo analizar el caso.', code='case_analysis_failed', status_code=500) from exc
 
     risks = comparison_codes(retrieval_query) if scope == 'registros' else []
+    record_answer = (guided_answer(case, evidence, guides)
+                     if scope == 'normativa' and current_app.config['LLM_MAX_OUTPUT_TOKENS'] <= 120
+                     else None)
     if risks:
         generated = _risk_comparison(risks, evidence)
     elif not evidence:
@@ -487,6 +512,8 @@ def analyze(payload):
         previous = next((m['content'] for m in reversed(history) if m['role'] == 'user'), '')
         question = f'{previous}\n{case}' if followup and previous else case
         generated = _pims_answer(question, evidence)
+    elif record_answer:
+        generated = record_answer
     else:
         generation_started = monotonic()
         try:

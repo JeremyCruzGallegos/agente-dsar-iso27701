@@ -1,5 +1,7 @@
 # Preparar una copia local completa del agente UNSA
 
+> Para reproducir la versión desplegada y el perfil rápido actual, sigue primero [GUIA_EQUIPO_ESTADO_ACTUAL.md](GUIA_EQUIPO_ESTADO_ACTUAL.md). Esta página conserva pasos de desarrollo anteriores y no describe el estado vigente de Contabo.
+
 Esta guía se ejecuta **en cada computadora del equipo** después de `git pull`. Git trae código y archivos PIMS, pero no copia la base PostgreSQL, el modelo Ollama ni `backend/.env`. Usa una terminal PowerShell situada en la raíz del repositorio.
 
 ## 1. Programas necesarios

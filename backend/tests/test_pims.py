@@ -144,6 +144,18 @@ def test_model_can_select_two_sections(app, client, monkeypatch):
     assert data['mode'] == 'document_selection' and len(set(data['citations'])) == 2
 
 
+def test_fast_pims_mode_selects_record_without_ollama(app, client, monkeypatch):
+    with app.app_context():
+        import_pims()
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 60
+    monkeypatch.setattr(llm_service, 'select_passages', lambda *_: (_ for _ in ()).throw(
+        AssertionError('No debe invocar Ollama')))
+    data = ask(client, 'D20: identidad ya verificada, ¿a quién se deriva la rectificación de matrícula?')
+    assert data['mode'] == 'record_selection'
+    assert data['citations']
+    assert all(f'[{identifier}]' in data['answer'] for identifier in data['citations'])
+
+
 def test_selection_incompatible_with_pending_identity_shows_document(app, client, monkeypatch):
     with app.app_context():
         import_pims()

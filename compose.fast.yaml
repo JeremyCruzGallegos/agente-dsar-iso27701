@@ -1,0 +1,8 @@
+services:
+  backend:
+    environment:
+      OLLAMA_TIMEOUT_SECONDS: "100"
+      LLM_MAX_OUTPUT_TOKENS: "60"
+      LLM_CONTEXT_MAX_CHARS: "2600"
+      LLM_EVIDENCE_LIMIT: "3"
+      LLM_GUIDE_LIMIT: "1"

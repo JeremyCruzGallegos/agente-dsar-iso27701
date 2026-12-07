@@ -72,6 +72,72 @@ def test_generates_conclusion_with_validated_citations(client):
     assert messages[1]['role'] == 'user'
 
 
+def test_fast_mode_uses_verified_records_and_guide_without_ollama(app, client):
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 60
+    matches = [
+        {'texto': 'El titular puede solicitar acceso a sus datos personales y conocer la finalidad del tratamiento.',
+         'fuente': 'unsa/politica.md', 'seccion': 'Derecho de acceso', 'score': 4.2},
+        {'texto': 'La universidad registra la solicitud y comunica la respuesta al titular.',
+         'fuente': 'legislacion/norma.md', 'seccion': 'Atención', 'score': 3.1},
+    ]
+    guide = {'code': 'UNSA-CG-001', 'title': 'Datos en aula virtual', 'area': 'Acceso',
+             'scenario': 'Estudiante pide datos del aula virtual.',
+             'reasoning_focus': 'Identificar al titular, el sistema responsable y la finalidad.',
+             'keywords': 'acceso estudiante aula virtual', 'score': 4.5}
+    with patch(SEARCH, return_value=matches), patch(
+            'dsar_api.services.case_service.buscar_casos_guia', return_value=[guide]), patch(
+            GENERATE, side_effect=AssertionError('No debe invocar Ollama')):
+        data = client.post('/api/case-analysis', headers=DPO, json={
+            'case': 'Un estudiante pide acceso a sus datos del aula virtual.'}).json['data']
+    assert data['mode'] == 'guided_record_analysis'
+    assert data['model'] is None
+    assert data['citations'] == [1, 2]
+    assert all(f'[{identifier}]' in data['answer'] for identifier in data['citations'])
+    assert 'UNSA-CG-001' in data['answer']
+    assert 'identificar al titular' in data['answer']
+    assert 'no establece por sí mismo una obligación' in data['limitations'][0]
+
+
+def test_fast_mode_does_not_treat_weak_guide_as_answer(app, client):
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 60
+    matches = [{'texto': 'El titular puede solicitar acceso.', 'fuente': 'unsa/politica.md',
+                'seccion': 'Acceso', 'score': 2.0}]
+    guide = {'code': 'UNSA-CG-999', 'title': 'Caso distante', 'area': 'Prueba',
+             'scenario': 'Ejemplo no relacionado.', 'reasoning_focus': 'Revisar otros datos.',
+             'keywords': 'otro tema', 'score': 0.1}
+    generated = {'answer': 'El titular puede solicitar acceso [1].', 'citations': [1],
+                 'limitations': [], 'confidence': 'media', 'model': 'modelo-prueba'}
+    with patch(SEARCH, return_value=matches), patch(
+            'dsar_api.services.case_service.buscar_casos_guia', return_value=[guide]), patch(
+            GENERATE, return_value=generated) as model:
+        data = client.post('/api/case-analysis', headers=DPO, json={
+            'case': 'Consulta específica sin caso guía claro'}).json['data']
+    assert data['mode'] == 'generative_rag'
+    model.assert_called_once()
+
+
+def test_fast_mode_skips_wrong_university_actor(app, client):
+    app.config['LLM_MAX_OUTPUT_TOKENS'] = 60
+    matches = [
+        {'texto': 'El titular puede solicitar acceso a sus datos.', 'fuente': 'unsa/politica.md',
+         'seccion': 'Derechos de titulares', 'score': 8.0},
+        {'texto': 'Tratamiento de datos de docentes.', 'fuente': 'unsa/politica.md',
+         'seccion': 'Docentes y jefes de práctica', 'score': 7.0},
+        {'texto': 'Los datos del estudiante se almacenan en el sistema académico.',
+         'fuente': 'unsa/politica.md', 'seccion': 'Estudiantes', 'score': 6.0},
+    ]
+    guide = {'code': 'UNSA-CG-001', 'title': 'Aula virtual', 'area': 'Acceso',
+             'scenario': 'Estudiante solicita datos.', 'reasoning_focus': 'Revisar el sistema académico.',
+             'keywords': 'estudiante aula virtual', 'score': 4.5}
+    with patch(SEARCH, return_value=matches), patch(
+            'dsar_api.services.case_service.buscar_casos_guia', return_value=[guide]), patch(
+            GENERATE, side_effect=AssertionError('No debe invocar Ollama')):
+        data = client.post('/api/case-analysis', headers=DPO, json={
+            'case': 'Un estudiante solicita acceso a sus datos del aula virtual.'}).json['data']
+    assert data['citations'] == [1, 3]
+    assert 'docentes' not in data['answer'].lower()
+
+
 def test_forms_and_summaries_are_references_not_normative():
     from dsar_api.services.case_service import _source_type
     assert _source_type('legislacion/formulario_denuncia.md') == 'reference'

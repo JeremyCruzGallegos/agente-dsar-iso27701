@@ -20,6 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const meta = document.createElement('p'); meta.className = 'help';
             meta.textContent = data.mode === 'generative_rag'
                 ? `Conclusión generada por ${data.model} · confianza ${data.confidence}`
+                : data.mode === 'guided_record_analysis' ? 'Análisis basado en disposiciones verificadas y caso guía UNSA · sin espera de IA'
+                : data.mode === 'record_selection' ? 'Pasajes de documentos PIMS seleccionados desde la base de datos'
                 : data.mode === 'audit_model' ? 'Conteo documental e interpretación seleccionada por ' + data.model
                 : data.mode === 'audit_analysis' ? 'Análisis documental de auditoría · registros y procedimiento PIMS'
                 : data.mode === 'audit_records' ? 'Conteo documental de auditoría · respaldo de los registros'
@@ -139,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             message('assistant', data.answer, data);
             history.push({role: 'user', content: caseText}, {role: 'assistant', content: data.answer});
             history = history.slice(-8);
-            $('status').textContent = data.mode === 'document_selection' ? 'Pasajes seleccionados y citados.' : data.mode === 'generative_rag' ? 'Respuesta fundamentada terminada.' : data.coverage === 'insufficient_evidence' ? 'Consulta sin cobertura documental.' : 'Fragmentos disponibles para revisión.';
+            $('status').textContent = ['document_selection', 'record_selection'].includes(data.mode) ? 'Pasajes seleccionados y citados.' : ['generative_rag', 'guided_record_analysis'].includes(data.mode) ? 'Respuesta fundamentada terminada.' : data.coverage === 'insufficient_evidence' ? 'Consulta sin cobertura documental.' : 'Fragmentos disponibles para revisión.';
         } catch (error) {
             if (version !== conversationVersion) return;
             message('assistant', `No se pudo completar el análisis: ${error.message}`);

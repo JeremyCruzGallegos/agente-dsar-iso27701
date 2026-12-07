@@ -1,5 +1,7 @@
 # Integración del agente DSAR al PIMS central
 
+> **Estado vigente:** DSAR está desplegado en Contabo y dispone de un modo rápido basado en registros. Para instalación del equipo y pruebas actuales usa [GUIA_EQUIPO_ESTADO_ACTUAL.md](GUIA_EQUIPO_ESTADO_ACTUAL.md); para tiempos y aceptación central usa [INFERENCIA_CONTABO_2026-12-07.md](INFERENCIA_CONTABO_2026-12-07.md). Las notas históricas siguientes describen preparativos anteriores al despliegue.
+
 Estado: **pruebas locales en Docker completadas; integración central pendiente**. Esta guía adapta el agente propio al kit PIMS del 6 de diciembre de 2026. El catálogo central confirma el ID `dsar` y un adaptador HTTP implementado, pero informa `configurado=false` y `contract_validated=false` al 7 de diciembre de 2026. El administrador debe configurar la URL interna, la credencial de servicio, el esquema y los recursos antes de desplegar. El panel web no entrega credenciales de base de datos ni permisos de despliegue. El acceso de la cuenta DSAR al panel se comprobó sin guardar su contraseña.
 
 ## Contrato del agente

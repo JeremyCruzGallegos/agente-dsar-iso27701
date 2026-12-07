@@ -7,6 +7,8 @@ El agente consulta PostgreSQL. En el ejercicio PIMS de matrícula, Ollama selecc
 
 [Guía de demostración, correspondencia con las plantillas y resultados de prueba](docs/pims/README.md)
 
+[Instalación completa para cada integrante del equipo](docs/INSTALACION_EQUIPO.md)
+
 ISO/IEC 27001 no es una ley. Las leyes peruanas, reglamentos, normas institucionales UNSA y
 cláusulas ISO autorizadas se registran como fuentes distintas, conservando entidad emisora,
 vigencia, URL oficial y unidad normativa.

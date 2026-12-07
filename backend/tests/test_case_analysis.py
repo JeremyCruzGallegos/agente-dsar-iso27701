@@ -31,6 +31,17 @@ def test_case_analysis_does_not_invent_when_empty(client):
     assert response.json['data']['evidence'] == []
 
 
+def test_social_message_does_not_reuse_previous_case(client):
+    response = client.post('/api/case-analysis', headers=DPO, json={
+        'scope': 'auditoria', 'case': 'me quieres',
+        'history': [{'role': 'user', 'content': 'Explica los hallazgos de 2024'},
+                    {'role': 'assistant', 'content': 'Hay tres hallazgos.'}],
+    })
+    assert response.status_code == 200
+    assert response.json['data']['mode'] == 'unclear_query'
+    assert response.json['data']['evidence'] == []
+
+
 def test_agent_page_is_available(client):
     assert client.get('/agente').status_code == 200
 

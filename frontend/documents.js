@@ -23,7 +23,9 @@ function renderPimsDocument(container, doc, provisionId) {
             const keys = [...fields.keys()];
             if (!table || JSON.stringify(keys) !== JSON.stringify(headings)) {
                 headings = keys;
-                table = add(container, 'table', '');
+                const scroll = add(container, 'div', '');
+                scroll.className = 'document-table-scroll';
+                table = add(scroll, 'table', '');
                 table.className = 'dpo-table';
                 const header = table.createTHead().insertRow();
                 for (const name of ['Localizador', ...headings]) add(header,'th',name);

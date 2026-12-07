@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             meta.textContent = data.mode === 'generative_rag'
                 ? `Conclusión generada por ${data.model} · confianza ${data.confidence}`
                 : data.mode === 'audit_model' ? 'Conteo documental e interpretación seleccionada por ' + data.model
+                : data.mode === 'audit_analysis' ? 'Análisis documental de auditoría · registros y procedimiento PIMS'
                 : data.mode === 'audit_records' ? 'Conteo documental de auditoría · respaldo de los registros'
                 : data.mode === 'document_selection' ? `Pasajes seleccionados por ${data.model} · texto del ejercicio académico`
                 : data.coverage === 'partial' ? 'Cobertura parcial · faltan datos en los documentos consultados.'

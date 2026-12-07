@@ -216,15 +216,19 @@ input, select, textarea { margin-bottom: 8px; }
 .search-result button { width: auto; font-size: 14px; }
 details { margin-top: 20px; }
 summary { cursor: pointer; font-weight: bold; color: var(--primary); }
-.conversation { display: grid; gap: 14px; margin: 18px 0; }
-.chat-message { padding: 16px; border-radius: 10px; max-width: 88%; }
+.conversation { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 18px 0; min-width: 0; }
+.chat-message { padding: 16px; border-radius: 10px; max-width: 88%; min-width: 0; overflow-wrap: anywhere; box-sizing: border-box; }
 .chat-message.user { justify-self: end; background: var(--primary); color: #FFFFFF; }
-.chat-message.assistant { justify-self: start; background: var(--secondary-light); border: 1px solid var(--border); }
+.chat-message.assistant { justify-self: start; width: 100%; background: var(--secondary-light); border: 1px solid var(--border); }
 .chat-message h3 { margin: 0 0 8px; }
 .chat-message.user h3 { color: #FFFFFF; }
 .chat-text { white-space: pre-wrap; line-height: 1.65; overflow-wrap: anywhere; }
 .chat-message .search-result { background: white; }
 .chat-message h4 { color: var(--primary); overflow-wrap: anywhere; }
+.chat-message details, .chat-message .search-result, .document-view { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.document-table-scroll { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.document-table-scroll .dpo-table { min-width: max-content; max-width: none; }
+.document-table-scroll th, .document-table-scroll td { max-width: 280px; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
     body { padding: 12px; }
     .site-header { padding: 20px; border-radius: 14px; }

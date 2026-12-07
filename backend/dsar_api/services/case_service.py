@@ -409,6 +409,16 @@ def analyze(payload):
         raise ValidationError(str(exc).replace('query', 'case')) from exc
     scope = payload.get('scope', 'normativa')
     plain = _plain(case)
+    history = _history(payload.get('history'))
+    words = re.findall(r'[a-z]+', plain)
+    social = re.fullmatch(r'(?:hola|buenas|gracias|adios|me quieres|me amas|como estas|que haces|eres mi amigo)[!? .]*', plain)
+    gibberish = len(words) == 1 and len(words[0]) >= 4 and not re.search(r'[aeiou]', words[0])
+    if social or gibberish:
+        return {'answer': 'No logro identificar una consulta sobre la UNSA, los derechos o el PIMS. '
+                'Formula una pregunta concreta; por ejemplo: ¿qué ocurrió con las observaciones de la auditoría 2024?',
+                'scope': scope, 'evidence': [], 'case_guides': [], 'citations': [],
+                'coverage': 'insufficient_evidence', 'mode': 'unclear_query', 'model': None,
+                'limitations': [], 'notice': ''}
     audit_topic = re.search(r'hallazgo|no conformidad|auditoria|acci(?:on|ones).*correctiva', plain)
     document_scope = None
     if scope == 'auditoria' or (scope in ('pims', 'registros') and audit_topic):
@@ -428,7 +438,6 @@ def analyze(payload):
         scope = 'registros'
     if scope not in ('normativa', 'pims', 'registros'):
         raise ValidationError('Selecciona normativa, pims o registros.')
-    history = _history(payload.get('history'))
     guides = []
     try:
         retrieval_query, followup = _retrieval_query(case, history)

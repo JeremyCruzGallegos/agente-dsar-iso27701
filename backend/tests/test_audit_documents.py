@@ -40,6 +40,19 @@ def test_year_roles_and_evidence(offline_chat):
     assert 'aclara' in unclear['answer'].lower() and not unclear['evidence']
 
 
+def test_hypothetical_audit_uses_records_and_pims(offline_chat, monkeypatch):
+    from dsar_api.services import llm_service
+    monkeypatch.setattr(llm_service, 'generate', lambda *_: (_ for _ in ()).throw(
+        llm_service.LLMUnavailable('Modelo apagado')))
+    data = offline_chat('auditoria',
+        '¿Qué pasaría si las observaciones presentadas en la auditoría de 2024 no fueran levantadas?')
+    assert data['mode'] == 'audit_analysis'
+    assert 'analizar la causa' in data['answer']
+    assert 'NC-2024-01' in data['answer']
+    assert any('D34' in item['source'] for item in data['evidence'])
+    assert any('Impacto potencial:' in item['excerpt'] for item in data['evidence'])
+
+
 @pytest.mark.parametrize('scope,question,code', [
     ('pims', '¿Qué dice D34 sobre las acciones correctivas?', 'D34'),
     ('auditoria', 'Abre el plan de auditoría AUD-PLAN-2025', 'AUD-PLAN-2025'),

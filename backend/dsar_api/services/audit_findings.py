@@ -40,6 +40,9 @@ def _year_filters(q, *, progress, pending, closed):
         if origins and closed and not cuts and not contextual:
             return year, None
         return (year if origins or not (cuts or closed) else None), year
+    if len(years) == 2 and closed and len(origins) == 2 and not cuts:
+        ordered = sorted(origins)
+        return ordered[0], ordered[1]
     # Un marco temporal inicial («En 2025, ...») fija el corte si la cohorte es explícita.
     if origins and not cuts:
         cuts = contextual
@@ -50,15 +53,21 @@ def _year_filters(q, *, progress, pending, closed):
 
 def answer(question, *, use_model=True):
     q = _plain(question)
+    hypothetical = bool(re.search(r'que pasaria|que sucede|consecuencias?|si .*no (?:fueran |son |se )?(?:levantad|subsanad|corregid|cerrad)|sin (?:levantar|subsanar|corregir)', q))
     progress = 'avance' in q or 'progreso' in q
     pending = any(w in q for w in ('pendient','abiert','en proceso'))
     closed = any(w in q for w in ('subsan','cerr','cierre verificado','corregid'))
+    full_cohort = bool(re.search(r'acciones\s+y\s+(?:no conformidades|hallazgos|disconformidades)', q))
     try:
         origin, requested_cut = _year_filters(q, progress=progress, pending=pending, closed=closed)
     except ValueError as exc:
         return dict(answer=str(exc), scope='registros', evidence=[], citations=[],
                     coverage='insufficient_evidence', mode='audit_records', model=None,
                     limitations=[], case_guides=[], notice='')
+    if full_cohort and closed:
+        progress, closed = True, False
+    if hypothetical:
+        pending, closed, progress = False, False, False
 
     evidence, ids = [], {}
 
@@ -112,6 +121,11 @@ def answer(question, *, use_model=True):
                 status = 'Sin seguimiento en este corte'
             note = (f"{code} · {f['Proceso']} · {f['Detección']}. {f['Acción']}. Responsable: "
                     f"{f['Responsable']}. {status} {cite(row)}")
+            if f.get('Causa probable'):
+                note += (f". La causa probable registrada es {f['Causa probable']} "
+                         f"El impacto potencial es {f['Impacto potencial']} "
+                         f"El control asociado es {f['Control PIMS asociado']} "
+                         f"Para cerrar se requiere {f['Criterio de cierre']}")
             detected = snapshots[first_seen[code]][code]
             if detected.id != row.id:
                 note += f". Detección inicial {cite(detected)}"
@@ -129,6 +143,68 @@ def answer(question, *, use_model=True):
             summary += f' {verified} con cierre verificado y {len(details)-verified} pendientes.'
         lines.extend([summary,*details])
 
+    if hypothetical and evidence:
+        procedure = (LegalProvision.query.join(LegalSource).filter(
+            LegalSource.code == PREFIX+'D34', LegalSource.status == 'active')
+            .order_by(LegalProvision.sort_order).all())
+        for row in procedure:
+            cite(row)
+            evidence[-1]['source_type'] = 'procedimiento'
+        summary = (f'En el corte {cut} hay {len(details)} hallazgos sin cierre acreditado. '
+                   'Mantenerlos sin corregir dejaría sin demostrar la eficacia de las medidas y permitiría '
+                   'que se repitan los fallos de acreditación de identidad, comunicación al titular y control de copias.')
+        if procedure:
+            refs = ' '.join(cite(row) for row in procedure)
+            summary += (f' Según D34, corresponde registrar cada desviación, contener su efecto, analizar la causa, '
+                        f'asignar responsable y plazo, comprobar nuevos casos por un revisor distinto y documentar '
+                        f'la decisión de cierre; si el fallo se repite, se reabre el registro. {refs}')
+        summary += (' Esto es una consecuencia posible del escenario simulado, no evidencia de que haya ocurrido '
+                    'una sanción o una auditoría real de la UNSA.\n\nHallazgos que requieren seguimiento:\n')
+        generated, model = None, None
+        if use_model and procedure:
+            fragments = '\n'.join(
+                f"[{item['id']}] {item['source']} {item['section']}: {item['excerpt'][:650]}"
+                for item in evidence)
+            try:
+                response = llm_service.generate([
+                    {'role': 'system', 'content': (
+                        'Analiza una hipótesis sobre el PIMS académico simulado de la UNSA. '
+                        'Explica en español claro las consecuencias para los titulares y el proceso, '
+                        'la acción correctiva y el criterio de cierre. Distingue hechos registrados '
+                        'de consecuencias posibles. Cita [n] en cada conclusión usando solo los IDs dados. '
+                        'No inventes sanciones, plazos ni hechos nuevos. Máximo 180 palabras.')},
+                    {'role': 'user', 'content': question+'\n\nEvidencia:\n'+fragments},
+                ])
+                found = set(response['citations'])
+                if found and found.issubset(set(ids.values())) and re.search(r'\[\d+\]', response['answer']):
+                    generated, model = response['answer'], response['model']
+            except (llm_service.LLMUnavailable, llm_service.LLMInvalid):
+                pass
+        if generated:
+            summary = generated + '\n\nHallazgos registrados:\n'
+        else:
+            interpretations = []
+            for row in cohort.values():
+                if origin and first_seen[row.provision_code] != origin:
+                    continue
+                fields = dict(line.split(': ', 1) for line in row.content.splitlines() if ': ' in line)
+                if not fields.get('Causa probable'):
+                    continue
+                interpretations.append(
+                    f"{row.provision_code}: La observación surge porque {fields['Causa probable']} "
+                    f"Si no se corrige, {fields['Impacto potencial'].lower()} "
+                    f"El control propuesto es {fields['Control PIMS asociado']} "
+                    f"La medida solo puede considerarse cerrada al cumplir este criterio: "
+                    f"{fields['Criterio de cierre']} {cite(row)}"
+                )
+            if interpretations:
+                summary = summary.split('\n\nHallazgos que requieren seguimiento:')[0]
+                summary += '\n\nInterpretación de cada observación:\n' + '\n\n'.join(interpretations)
+                summary += '\n\nRegistros y estado:\n'
+        return dict(answer=summary+'\n'.join(lines[1:]), scope='registros', evidence=evidence,
+                    citations=list(ids.values()), coverage='evidence_found', mode='audit_model' if generated else 'audit_analysis',
+                    model=model, limitations=['Consecuencias hipotéticas; no se infieren sanciones sin fuente aplicable.'],
+                    case_guides=[], notice='Análisis académico sobre registros y procedimiento PIMS simulados.')
     selected, model = [], None
     if explanations and use_model:
         try:
